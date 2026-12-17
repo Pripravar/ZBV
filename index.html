@@ -175,6 +175,7 @@
   .zsec-h[data-zsec]{cursor:pointer;user-select:none} .zsec-h[data-zsec]:hover{color:var(--txt)}
   .zsec-h b{color:var(--txt);font-size:14px} .zsec-ar{width:12px;display:inline-block}
   .zsec-n{background:var(--line);color:var(--txt);border-radius:999px;padding:0 8px;font-size:12px;font-weight:600}
+  .zsec-sub{font-weight:400;font-size:12px;color:var(--muted);margin-left:4px}
   .zsec-x{margin-left:auto;font-size:12px} .zsec-warn{color:#b91c1c;font-weight:600}
   .zsec-ozn .zsec-h b{color:#7c3aed}
   .znazev{font-size:13.5px;font-weight:700} .zmeta{font-size:11px;color:var(--muted)}
@@ -918,7 +919,8 @@ function stadium(z){
 function firstDate(s){var m=String(s).match(/\d{1,2}\.\s?\d{1,2}\.\s?\d{2,4}/);return m?m[0]:'';}
 function dateTs(s){var m=String(s).match(/(\d{1,2})\.\s?(\d{1,2})\.\s?(\d{2,4})/);if(!m)return null;var y=+m[3];if(y<100)y+=2000;return new Date(y,(+m[2])-1,+m[1]).getTime();}
 // číslo ZBV: zobrazení 3místně (001, 017, 121) a číselné řazení
-// má ZBV přidělené SKUTEČNÉ číslo ZBV? (prázdné / „?" / „—" = zatím jen OZNÁMENÍ)
+// Je záznam ZBV (má číslo ZBV), nebo samostatné OZNÁMENÍ? Oznámení a ZBV jsou DVĚ RŮZNÉ věci, každá má vlastní
+// číslování; ZBV může zahrnout víc oznámení, nebo vzniknout bez oznámení. Párují se podle věci, ne podle čísel.
 // Číslo oznámení ≠ číslo ZBV — NIKDY ho nepůjčuj do odznaku „ZBV …".
 function maCisloZBV(z){var v=String(getVal(z,'zbvCislo')||'').trim();return !!v&&!/^[?—–\-\s]+$/.test(v);}
 function zbvBadge(z){if(!maCisloZBV(z))return '—';var v=String(getVal(z,'zbvCislo')).trim();return /^\d+$/.test(v)?(v.length>=3?v:('000'+v).slice(-3)):v;}
@@ -965,7 +967,7 @@ function renderTabulka(){
   if(L.l34!=null)metr+=limCard('Limit sk. 3+4 · 30 %',L.l34,L.g34);
   if(L.l5!=null)metr+=limCard(L.l5strop?'Limit sk. 5 · strop '+fmtNum(LIMIT5_MAX)+' (od '+LIMIT5_MAX_OD+', 15 % by bylo víc)':'Limit sk. 5 · 15 %',L.l5,L.g5);
   var _cnt={z:0,o:0,oh:0};zbvOrdered(sid).forEach(function(o){if(o.z.zruseno)return;if(maCisloZBV(o.z))_cnt.z++;else{_cnt.o++;_cnt.oh+=hodnotaOdhad(o.z)||0;}});
-  metr+='<div class="smetric"><div class="l">ZBV / oznámení bez ZBV</div><div class="v">'+_cnt.z+' / '+_cnt.o+'</div>'+(_cnt.o?'<div class="lim-sub">odhad oznámení '+fmtNum(_cnt.oh)+' Kč</div>':'')+'</div></div>';
+  metr+='<div class="smetric"><div class="l">ZBV / samostatná oznámení</div><div class="v">'+_cnt.z+' / '+_cnt.o+'</div>'+(_cnt.o?'<div class="lim-sub">odhad oznámení '+fmtNum(_cnt.oh)+' Kč</div>':'')+'</div></div>';
   if(L.sc.rucne!=null)metr+='<div class="lim-warn">⚠️ Ručně zadaná cena díla u stavby (<b>'+fmtNum(L.sc.rucne)+' Kč</b>) nesedí se smluvní cenou z přílohy 10 (<b>'+fmtNum(L.cena)+' Kč</b>) — limity počítám z <b>přílohy 10</b>. Zkontroluj a případně oprav v „upravit stavbu".</div>';
   if(L.sc.varianty>1)metr+='<div class="lim-warn">⚠️ ZBV této stavby uvádějí v příloze 10 <b>'+L.sc.varianty+' různé smluvní ceny</b> — beru nejčastější ('+fmtNum(L.cena)+' Kč). Zkontroluj pole „smluvní částka" u ZBV.</div>';
   if(L.nerozp.length)metr+='<div class="lim-warn">⚠️ <b>'+esc(L.nerozp.join(', '))+'</b> má víc skupin (3/4 i 5), ale <b>bez rozpisu částek</b> — celou hodnotu teď počítám do obou limitů (opatrně). Doplň rozpis po skupinách z přílohy 10 v „upravit ZBV".</div>';
@@ -986,7 +988,7 @@ function renderTabulka(){
   // ZBV karty
   var rows=zbvOrdered(sid).filter(function(r){return rowMatches(sid,r.zid,r.z);});
   rows.sort(function(a,b){return zbvSort(a.z)-zbvSort(b.z);});
-  // SEKCE: rozpracované ZBV (rozbalené) · hotové ZBV · oznámení bez čísla ZBV · zrušené (sbalené)
+  // SEKCE: rozpracované ZBV (rozbalené) · hotové ZBV · samostatná oznámení (vlastní číslování) · zrušené (sbalené)
   var grp={rozp:[],hot:[],ozn:[],zrus:[]};
   rows.forEach(function(r){grp[r.z.zruseno?'zrus':(!maCisloZBV(r.z)?'ozn':(effStav(r.z)==='hotovo'?'hot':'rozp'))].push(r);});
   var filtrOn=Object.keys(FILTER.stav).length>0||FILTER.dulezite;   // při filtru nic neschovávej
@@ -1000,7 +1002,7 @@ function renderTabulka(){
   var oznSum=0,oznBez=0;grp.ozn.forEach(function(r){var h=hodnotaOdhad(r.z);if(h!=null)oznSum+=h;if(!maCenu(r.z))oznBez++;});
   var cards=secHtml('rozp','ZBV — rozpracované',grp.rozp)
     +secHtml('hot','ZBV — hotové (podepsané, lze fakturovat)',grp.hot)
-    +secHtml('ozn','Oznámení — zatím bez čísla ZBV',grp.ozn,
+    +secHtml('ozn','Oznámení <span class="zsec-sub">vlastní číslování · zatím nejsou součástí žádné ZBV</span>',grp.ozn,
         '<span class="zsec-x">odhad '+fmtNum(oznSum)+' Kč'+(oznBez?' · <span class="zsec-warn">'+oznBez+' bez odhadu ceny</span>':'')+'</span>')
     +secHtml('zrus','Zrušené',grp.zrus);
   var leftHtml=head+(cards||'<div class="empty">Žádné ZBV odpovídající filtru.</div>');
@@ -1048,6 +1050,7 @@ function zbvCard(sid,zid,z){
   if(!amt&&toNum(getVal(z,'hodnotaZBV'))!=null)amt='<span>'+fmtNum(getVal(z,'hodnotaZBV'))+'</span>';
   if(!maCenu(z)&&!z.zruseno&&effStav(z)!=='hotovo')amt='<span class="zbezceny" title="Téměř každá ZBV (i oznámení) má mít cenu / odhad — bez ní je limit §222 podhodnocený. Doplň přes „upravit ZBV".">💰 bez ceny</span>';
   var meta=[];if(getVal(z,'SO'))meta.push('SO '+getVal(z,'SO'));if(getVal(z,'resitel'))meta.push('řeší '+getVal(z,'resitel'));if(skupinaStr(z))meta.push('sk. '+skupinaStr(z));
+  if(maCisloZBV(z)&&String(getVal(z,'oznameniCislo')||'').trim())meta.push('z oznámení č. '+String(getVal(z,'oznameniCislo')).trim());
   var dny=lastKrokDays(z);
   var vazne=(st==='bezprogresu'&&dny!=null)?'<span class="vazne-badge">⏳ u objednatele '+dny+' dní</span>':'';
   var ms=milnik(z);
@@ -2419,7 +2422,7 @@ if(DEMO_MODE){
 }
 // ── HLÍDÁNÍ NOVÉ VERZE: stará verze z cache prohlížeče může při potvrzení zahodit nová pole (stalo se se smluvní cenou).
 // Při každém nasazení ZVEDNI APP_VER. Appka si porovná svou verzi s tou na webu a nabídne obnovení.
-var APP_VER='2026-12-17a';
+var APP_VER='2026-12-17b';
 function checkNewVersion(){
   if(!/^https?:$/.test(location.protocol)||/localhost|127\.0\.0\.1/.test(location.host))return;
   fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){
