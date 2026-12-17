@@ -158,6 +158,9 @@
   .zbadge{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;color:#fff;white-space:nowrap}
   .zbadge.b-ozn{background:#7c3aed}
   .ud-chips .fchip.on,.zm-fil .fchip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .ud-bez{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:400;margin-top:4px;color:var(--muted)} .ud-bez input{width:auto;margin:0}
+  .ud-exh{font-size:12px;font-weight:700;color:var(--muted);margin:6px 0 4px} .ud-exh small{font-weight:400}
+  .ud-ex{display:flex;gap:8px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:8px;padding:5px 8px;margin-bottom:4px;font-size:12.5px} .ud-ex small{color:var(--muted)} .ud-ex .btn{white-space:nowrap}
   .ud-g{font-size:12px;font-weight:700;color:var(--muted);margin:10px 0 4px} .ud-chips{display:flex;flex-wrap:wrap;gap:5px}
   #ud-form{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
   .zm-sec{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;margin:18px 0 8px;flex-wrap:wrap} .zm-fil{display:flex;gap:5px;margin-left:auto;flex-wrap:wrap}
@@ -184,8 +187,9 @@
   .ft-so{display:block;font-size:11px;color:var(--muted)}
   .ft-cell{text-align:center;min-width:44px;cursor:pointer;font-variant-numeric:tabular-nums;font-weight:600;transition:background .1s}
   .ft-cell:hover{background:var(--head);box-shadow:inset 0 0 0 2px var(--accent)}
-  .ft-cell.s-full{background:#dcfce7;color:#166534} .ft-cell.s-half{background:#fef9c3;color:#854d0e} .ft-cell.s-urg{background:#ffedd5;color:#9a3412}
+  .ft-cell.s-full{background:#dcfce7;color:#166534} .ft-cell.s-half{background:#fef9c3;color:#854d0e} .ft-cell{white-space:nowrap} .ft-cell.s-urg{background:#ffedd5;color:#9a3412}
   .ft-cell.s-no{color:var(--muted)} .ft-cell.s-no:hover::after{content:'＋';color:var(--accent)}
+  .ft-n{font-size:9px;font-weight:700;margin-left:1px;opacity:.75}
   .ft-cell.ft-next{box-shadow:inset 0 0 0 2px #f59e0b} .ft-sep{border-left:2px solid var(--line)}
   :root[data-theme="dark"] .ft-cell.s-full{background:#14532d;color:#bbf7d0} :root[data-theme="dark"] .ft-cell.s-half{background:#422006;color:#fde68a} :root[data-theme="dark"] .ft-cell.s-urg{background:#431407;color:#fed7aa}
   .ft td.ft-ceka{font-size:11.5px;color:#9a3412;padding:3px 8px;min-width:170px;max-width:240px} .ft th.ft-ceka{text-align:left;padding-left:8px}
@@ -600,19 +604,19 @@ var COLS=[
   {id:"sk34z",g:"penize",l:"Sk3+4 −",num:1},{id:"sk34k",g:"penize",l:"Sk3+4 +",num:1},
   {id:"sk5z",g:"penize",l:"Sk5 −",num:1},{id:"sk5k",g:"penize",l:"Sk5 +",num:1},
   // group: PROCES ZBV (FÁZE 2) — v pořadí skutečného postupu
-  {id:"konceptZBV",  g:"proces",l:"koncept ZBV zaslán na TDS",krok:1},
+  {id:"konceptZBV",  g:"proces",l:"koncept ZBV odeslán (TDS / TPO / AD / objednatel…)",krok:1},
   {id:"distribuceKonceptuZBV",g:"proces",l:"distribuce konceptu ZBV",krok:1},
   {id:"pripominkyZBV",g:"proces",l:"připomínky k ZBV (TDS / cenař)",krok:1},
   {id:"vyporadaniPripominek",g:"proces",l:"zapracování připomínek + další kontrola (MS)",krok:1},
   {id:"distribucePosledniVerze",g:"proces",l:"distribuce poslední verze",krok:1},
-  {id:"schvalenoCM", g:"proces",l:"odsouhlasení / stanovisko CM (supervize)",krok:1},
+  {id:"schvalenoCM", g:"proces",l:"odsouhlasení / stanovisko TPO (technická pomoc objednatele)",krok:1},
   {id:"stanoviskoTDI",g:"proces",l:"stanovisko TDI",krok:1},
   {id:"stanoviskoAD",g:"proces",l:"stanovisko AD",krok:1},
   {id:"navrhCistopisu",g:"proces",l:"návrh čistopisu",krok:1},
   {id:"finalCistopis",g:"proces",l:"čistopis ZBV (finální)",krok:1},
   {id:"predlozenoPodpis",g:"proces",l:"předloženo k podpisu",krok:1},
   {id:"podpisZhotovitel",g:"proces",l:"podpis: Zhotovitel (MS)",krok:1},
-  {id:"podpisCM",    g:"proces",l:"podpis: Supervize (CM)",krok:1},
+  {id:"podpisCM",    g:"proces",l:"podpis: TPO (technická pomoc objednatele)",krok:1},
   {id:"podpisTDI",   g:"proces",l:"podpis: TDI",krok:1},
   {id:"podpisAD",    g:"proces",l:"podpis: AD",krok:1},
   {id:"podpisObjednatele",g:"proces",l:"podpis: IN (objednatel)",krok:1},
@@ -623,7 +627,7 @@ var COLS=[
   {id:"navrhRozpoctu2",g:"proces",l:"návrh rozpočtu (2. kolo)",krok:1},
   {id:"pripominky2", g:"proces",l:"připomínky k rozpočtu (2. kolo)",krok:1},
   {id:"odeslanoKPripominkam",g:"proces",l:"odesláno k připomínkám",krok:1},
-  {id:"pripominkyRSD",g:"proces",l:"připomínky ŘSD/TDS/CM",krok:1},
+  {id:"pripominkyRSD",g:"proces",l:"připomínky ŘSD/TDS/TPO",krok:1},
   {id:"naADTDS",     g:"proces",l:"posláno na AD/TDS",krok:1},
   {id:"pripominkyADTDS",g:"proces",l:"připomínky AD/TDS",krok:1},
   {id:"stanoviskoTDS",g:"proces",l:"stanovisko TDS",krok:1},
@@ -722,7 +726,7 @@ function milnik(z){var dots=[],reached=-1,state='',date='';
   return {idx:reached,total:MILNIKY2.length,name:name,state:state,dots:dots,date:date,
     next:(reached>=0&&reached<MILNIKY2.length-1)?MILNIKY2[reached+1].n:''};}
 // „na kom/čem ZBV teď visí" — odvozeno z chybějících dílčích kroků (když to rutina nenastaví ručně do z.cekaNa)
-var AKTER={podpisZhotovitel:'Zhotovitel',podpisCM:'CM',podpisTDI:'TDI',podpisAD:'AD',podpisObjednatele:'objednatel',schvalenoCM:'CM',stanoviskoTDI:'TDI',stanoviskoAD:'AD'};
+var AKTER={podpisZhotovitel:'Zhotovitel',podpisCM:'TPO',podpisTDI:'TDI',podpisAD:'AD',podpisObjednatele:'objednatel',schvalenoCM:'TPO',stanoviskoTDI:'TDI',stanoviskoAD:'AD'};
 function hotovoZ(z){var ms=milnik(z);return ms.idx===ms.total-1&&ms.state==='full';}
 // kroky, kdy jsme něco POSLALI a čekáme na reakci příjemce
 var SENT_IDS=['navrhOzn','konceptZBV','distribuceKonceptuZBV','vyporadaniPripominek','distribucePosledniVerze','navrhCistopisu'];
@@ -742,19 +746,18 @@ function cekaNaAuto(z,ms){
   if(top&&PRIP_IDS.indexOf(top.c.id)!==-1)return 'na tahu MS — zapracovat připomínky (přišly '+firstDate(top.v)+')';
   // 2) podle chybějících dílčích kroků aktuálního milníku
   if(ms.idx<0)return 'oznámení / koncept ZBV';
-  if(ms.idx===5){                                                 // Podpisy — které podpisy chybí
-    var ord=['podpisZhotovitel','podpisCM','podpisTDI','podpisAD','podpisObjednatele'];
-    var miss=ord.filter(function(id){return !doneVal(z,id);}).map(function(id){return AKTER[id];});
-    if(miss.length)return 'podpis: '+miss.slice(0,3).join(', ')+(miss.length>3?' …':'');
-    return 'čistopis od IN';
+  if(ms.idx===5){                                                 // Podpisy — stačí vědět, že je to na podpisech (u koho, je jedno)
+    var ps=podpisyStav(z);
+    if(ps.hotovo)return 'podpis objednatele (v PODPISY podepsáno'+(ps.n?' '+ps.n+'/'+ps.n:'')+')';
+    return 'podpisy — je na podpisech'+(ps.n?' ('+ps.k+'/'+ps.n+')':'');
   }
   if(ms.idx===4){                                                 // Stanoviska — čí stanovisko chybí
     var ord2=['schvalenoCM','stanoviskoTDI','stanoviskoAD'];
     var miss2=ord2.filter(function(id){return !doneVal(z,id);}).map(function(id){return AKTER[id];});
     if(miss2.length)return 'stanovisko: '+miss2.join(', ');
-    return 'podpisy (Zhotovitel, CM, TDI, AD, objednatel)';
+    return 'předložit k podpisu';
   }
-  return ({0:'pokyn objednatele (IN)',1:'koncept ZBV',2:'připomínky TDS',3:'stanoviska (CM/TDI/AD)'})[ms.idx]||'';
+  return ({0:'pokyn objednatele (IN)',1:'koncept ZBV',2:'připomínky TDS',3:'stanoviska (TPO/TDI/AD)'})[ms.idx]||'';
 }
 
 // ╔══════════════════════ STAV APLIKACE ══════════════════════╗
@@ -965,7 +968,7 @@ function renderTabulka(){
   var sid=FILTER.stavba,s=DATA.stavby[sid];
   if(!sid||!s){$('list').innerHTML='<div class="empty">Vyber stavbu v panelu vlevo.</div>';upd();return;}
   // hlavička stavby (lidé + limity)
-  var ROLES=[['resitel','Řešitel ZBV'],['stavbyvedouci','SV'],['pripravar','PŘ'],['objednatel','OBJ'],['AD','AD'],['TDI','TDI'],['CM','CM']];
+  var ROLES=[['resitel','Řešitel ZBV'],['stavbyvedouci','SV'],['pripravar','PŘ'],['objednatel','OBJ'],['AD','AD'],['TDI','TDI'],['CM','TPO']];
   var lideHtml=ROLES.map(function(p){return p[1]+': <b>'+esc((s.lide&&s.lide[p[0]])||'—')+'</b>';}).join(' · ');
   var L=limity(s,sid),sc=statCounts(sid),sm=statMoney(sid);
   var metr='<div class="smetrics">';
@@ -1026,7 +1029,7 @@ function renderTabulka(){
         '<span class="zsec-x">odhad '+fmtNum(oznSum)+' Kč'+(oznBez?' · <span class="zsec-warn">'+oznBez+' bez odhadu ceny</span>':'')+'</span>')
     +secHtml('zrus','Zrušené',grp.zrus);
   var sw='<div class="ft-switch"><button class="fchip'+(POHLED==='tab'?' on':'')+'" data-pohled="tab">▦ Tabulka fází</button><button class="fchip'+(POHLED!=='tab'?' on':'')+'" data-pohled="karty">☰ Karty</button>'
-    +(POHLED==='tab'?'<span class="ft-hint">klik do buňky = zapsat krok (datum, kdo) · najetí myší = detail · ½ koncept · ⏳ jen urgence · rámeček = co je na řadě</span>':'')+'</div>';
+    +(POHLED==='tab'?'<span class="ft-hint">klik do buňky = zapsat krok · <b>Shift+klik</b> = jen „máme“ (bez data) · najetí myší = detail · ½ koncept · ⏳ jen urgence · rámeček = co je na řadě</span>':'')+'</div>';
   var leftHtml=head+sw+(cards||'<div class="empty">Žádné ZBV odpovídající filtru.</div>');
   var _zpOld=document.querySelector('#list .ztab-zapis'),_zpTop=_zpOld?_zpOld.scrollTop:0;   // zachovej scroll pravého panelu při překreslení
   $('list').innerHTML='<div class="ztab-split'+(POHLED==='tab'?' ft-mode':'')+'"><div class="ztab-zbv">'+leftHtml+'</div><div class="ztab-drag" id="ztab-drag" title="táhni pro změnu šířky"></div>'+zapisPanelHtml(sid)+'</div>';
@@ -1067,28 +1070,38 @@ function renderSearchResults(){
 var FAZE_COLS=[
  {g:'Oznámení',c:[{k:'ozn',l:'Ozn. DS',t:'oznámení odesláno oficiálně (DS)',ids:['oznameni'],half:['navrhOzn','distribuceOzn','pripominkyOzn'],ud:'oznameni'},
                  {k:'pok',l:'Pokyn',t:'pokyn od investora',ids:['pokyn'],ud:'pokyn'}]},
- {g:'Proces ZBV',c:[{k:'kon',l:'Koncept',t:'koncept ZBV zaslán na TDS',ids:['konceptZBV','distribuceKonceptuZBV','odeslanoKPripominkam','navrhRozpoctu1'],ud:'konceptZBV'},
-                 {k:'pri',l:'Připom.',t:'připomínky TDS / TDI / AD / cenaře',ids:['pripominkyZBV','pripominkyRSD','pripominkyADTDS','pripominky1','pripominky2'],ud:'pripominkyZBV'},
-                 {k:'vyp',l:'Vypoř.',t:'vypořádání připomínek / další verze',ids:['vyporadaniPripominek','distribucePosledniVerze','navrhRozpoctu2'],ud:'vyporadaniPripominek'},
+ {g:'Proces ZBV',c:[{k:'kon',l:'Koncept',t:'koncept ZBV odeslán (TDS / TPO / AD / objednatel…) — víc kol = ×N',ids:['konceptZBV','distribuceKonceptuZBV','odeslanoKPripominkam','navrhRozpoctu1'],ud:'konceptZBV'},
+                 {k:'pri',l:'Připom.',t:'připomínky (TDS / TPO / AD / cenař…) — víc kol = ×N',ids:['pripominkyZBV','pripominkyRSD','pripominkyADTDS','pripominky1','pripominky2'],ud:'pripominkyZBV'},
+                 {k:'vyp',l:'Vypoř.',t:'vypořádání připomínek / další verze konceptu — víc kol = ×N',ids:['vyporadaniPripominek','distribucePosledniVerze','navrhRozpoctu2'],ud:'vyporadaniPripominek'},
                  {k:'sad',l:'Stan. AD',t:'stanovisko AD',ids:['stanoviskoAD'],ud:'stanoviskoAD'},
                  {k:'std',l:'Stan. TDS',t:'stanovisko TDS / TDI',ids:['stanoviskoTDI','stanoviskoTDS'],ud:'stanoviskoTDI'},
-                 {k:'cm',l:'CM',t:'odsouhlasení CM / pokyn k vydání čistopisu',ids:['schvalenoCM','pokynCistopis'],ud:'schvalenoCM'}]},
- {g:'Podpisy',c:[{k:'kpo',l:'K podp.',t:'předloženo k podpisu (čistopis)',ids:['predlozenoPodpis','predlozenoReditelstvi','predlozenoRSDTDS','finalCistopis','navrhCistopisu'],ud:'predlozenoPodpis'},
-                 {k:'pms',l:'MS',t:'podpis zhotovitele (M-SILNICE)',ids:['podpisZhotovitel'],ud:'podpisZhotovitel'},
-                 {k:'pcm',l:'CM',t:'podpis supervize (CM)',ids:['podpisCM'],ud:'podpisCM'},
-                 {k:'pti',l:'TDI',t:'podpis TDI',ids:['podpisTDI'],ud:'podpisTDI'},
-                 {k:'pad',l:'AD',t:'podpis AD',ids:['podpisAD'],ud:'podpisAD'},
-                 {k:'pob',l:'Objedn.',t:'podpis objednatele',ids:['podpisObjednatele','cistopisOdIN','vyfakturovano','fakturace','iposEdok','zadanoIPOS'],ud:'podpisObjednatele'}]}];
+                 {k:'cm',l:'TPO',t:'odsouhlasení TPO = technická pomoc objednatele (CM / Pragoprojekt / TES… — koho si objednatel najme) / pokyn k vydání čistopisu',ids:['schvalenoCM','pokynCistopis'],ud:'schvalenoCM'}]},
+ {g:'Podpisy',c:[{k:'pod',l:'Na podpisech',t:'ZBV je v oběhu podpisů (aplikace PODPISY) — u koho přesně, není podstatné',ids:['predlozenoPodpis','predlozenoReditelstvi','predlozenoRSDTDS','finalCistopis','navrhCistopisu','podpisZhotovitel','podpisCM','podpisTDI','podpisAD'],ud:'predlozenoPodpis'},
+                 {k:'pob',l:'Objednatel',t:'podpis objednatele (= ZBV lze fakturovat)',ids:['podpisObjednatele','cistopisOdIN','vyfakturovano','fakturace','iposEdok','zadanoIPOS'],ud:'podpisObjednatele'}]}];
+// průběh oběhu podpisů z textu kroků („3/5", „HOTOVO", „všichni podepsali") → {k,n,hotovo,od}
+var PODP_IDS=['predlozenoPodpis','predlozenoReditelstvi','predlozenoRSDTDS','finalCistopis','navrhCistopisu','podpisZhotovitel','podpisCM','podpisTDI','podpisAD'];
+function podpisyStav(z){var r={k:0,n:0,hotovo:false,od:'',na:false},bt=-1;
+  PODP_IDS.forEach(function(id){doneVal(z,id).split('\n').forEach(function(l){if(!l.trim())return;r.na=true;var t=dateTs(firstDate(l));
+    if(/HOTOVO|všichni podepsali|vsichni podepsali|kompletně podeps/i.test(l))r.hotovo=true;
+    var m=l.match(/(\d+)\s*\/\s*(\d+)/);if(m&&+m[2]>=+m[1]&&+m[2]<=12&&(t==null||t>=bt)){r.k=+m[1];r.n=+m[2];if(t!=null)bt=t;}
+    if(t!=null&&(!r.od||t<dateTs(r.od)))r.od=firstDate(l);});});
+  if(r.n&&r.k>=r.n)r.hotovo=true;return r;}
 var FAZE_FLAT=[];FAZE_COLS.forEach(function(g){g.c.forEach(function(c){FAZE_FLAT.push(c);});});
 var POHLED='tab';try{POHLED=localStorage.getItem('zbvPohled')||'tab';}catch(_){}
 // stav buňky: {s:'full'|'half'|'urg'|'', d:'12.10.', t:'celý text'}
-function fazeCell(z,c){var raw=[],done=[],best=null,bt=-1;
+function fazeCell(z,c){if(c.k==='pod'){var p=podpisyStav(z),tx=PODP_IDS.map(function(id){return getVal(z,id);}).filter(Boolean).join('\n');
+    if(hotovoZ(z))return {s:'full',d:'✓'+(p.n?' '+p.n+'/'+p.n:''),t:tx};
+    if(!p.na)return {s:tx?'urg':'',d:'',t:tx};
+    return {s:p.hotovo?'full':'half',d:(p.hotovo?'✓ ':'✍️ ')+(p.n?p.k+'/'+p.n:(p.od?p.od.replace(/(\d+\.\s?\d+\.).*/,'$1'):'')),t:tx};}
+  return fazeCell0(z,c);}
+function fazeCell0(z,c){var raw=[],done=[],best=null,bt=-1;
   c.ids.forEach(function(id){var v=getVal(z,id);if(v)raw.push(String(v));var dv=doneVal(z,id);if(dv){done.push(dv);dv.split('\n').forEach(function(l){var t=dateTs(firstDate(l));if(t!=null&&t>bt){bt=t;best=firstDate(l);}});}});
   var half=(c.half||[]).filter(function(id){return doneVal(z,id);});
   var s=done.length?'full':(half.length?'half':(raw.length?'urg':''));
   var txt=raw.concat(half.map(function(id){return getVal(z,id);})).join('\n');
   var d='';if(best){var m=best.match(/(\d{1,2})\.\s?(\d{1,2})\./);d=m?(+m[1])+'.'+(+m[2])+'.':best;}
-  return {s:s,d:d,t:txt};}
+  var kol=done.join('\n').split('\n').filter(function(l){return l.trim();}).length;   // víc kol (koncept v. I, II…, připomínky)
+  return {s:s,d:d,t:txt,n:kol};}
 function fazeTable(sid,rows){
   var h='<div class="ft-wrap"><table class="ft"><thead><tr><th class="ft-z" rowspan="2">ZBV / oznámení</th>';
   FAZE_COLS.forEach(function(g){h+='<th colspan="'+g.c.length+'" class="ft-g">'+g.g+'</th>';});
@@ -1103,9 +1116,9 @@ function fazeTable(sid,rows){
       +'<span class="zbadge b-'+effStav(z)+(maCisloZBV(z)?'':' b-ozn')+'">'+esc(zbvLabel(z))+'</span> <span class="ft-nm">'+esc(z.nazev||'(bez názvu)')+'</span>'
       +(getVal(z,'SO')?'<span class="ft-so">SO '+esc(getVal(z,'SO'))+'</span>':'')+'</td>';
     cells.forEach(function(x,i){var c=FAZE_FLAT[i];
-      var lbl=x.s==='full'?(x.d||'✓'):(x.s==='half'?'½':(x.s==='urg'?'⏳':''));
+      var lbl=x.s==='full'?(x.d||'✓'):(x.s==='half'?(c.k==='pod'?x.d:'½'):(x.s==='urg'?'⏳':''));
       var tip=c.t+(x.t?'\n\n'+x.t:'\n\n(zatím ne — klik = zapsat)');
-      h+='<td class="ft-cell s-'+(x.s||'no')+(i===next?' ft-next':'')+(i===2||i===8?' ft-sep':'')+'" data-fz="'+sid+'|'+r.zid+'|'+c.ud+'" title="'+esc(tip)+'">'+esc(lbl)+'</td>';});
+      h+='<td class="ft-cell s-'+(x.s||'no')+(i===next?' ft-next':'')+(i===2||i===8?' ft-sep':'')+'" data-fz="'+sid+'|'+r.zid+'|'+c.ud+'|'+c.k+'" title="'+esc(tip)+(x.n>1?'\n('+x.n+' kol)':'')+'">'+esc(lbl)+(x.n>1?'<sup class="ft-n">'+x.n+'×</sup>':'')+'</td>';});
     h+='<td class="ft-ceka">'+(ceka?esc(ceka):(hot?'<span class="ft-ok">✓ lze fakturovat</span>':''))+'</td>'
       +'<td class="ft-h">'+(hv!=null&&hv!==0?fmtNum(hv):(maCenu(z)||hot?'':'<span class="zbezceny">bez ceny</span>'))+'</td></tr>';});
   return h+'</tbody></table></div>';}
@@ -2114,7 +2127,7 @@ function delZbv(sid,zid){
 }
 
 // ── modal: editace stavby (lidé + e-maily + cena díla) ──
-var STAVBA_ROLES=[['resitel','Řešitel ZBV (kdo stavbu řeší)'],['stavbyvedouci','Stavbyvedoucí'],['pripravar','Přípravář'],['objednatel','Objednatel'],['AD','Autorský dozor (AD)'],['TDI','Technický dozor (TDI/TDS)'],['CM','Supervize / CM']];
+var STAVBA_ROLES=[['resitel','Řešitel ZBV (kdo stavbu řeší)'],['stavbyvedouci','Stavbyvedoucí'],['pripravar','Přípravář'],['objednatel','Objednatel'],['AD','Autorský dozor (AD)'],['TDI','Technický dozor (TDI/TDS)'],['CM','Technická pomoc objednatele (TPO: CM / Pragoprojekt / TES…)']];
 function openEditStavba(sid){
   var s=DATA.stavby[sid]||{},lide=s.lide||{},mail=s.lideMail||{};
   var h='<div class="mbox"><h3>Upravit stavbu</h3>'
@@ -2181,13 +2194,13 @@ function openEditNavrh(id){
 }
 // ═══ RUČNÍ ZÁPIS UDÁLOSTI ═══ (co nepřišlo mailem: vyjádření TDS, podpis, urgence, na co čekáme…)
 var UD_TYPY=[
- {g:'📥 Přišlo od nich',it:[['pripominkyZBV','Připomínky TDS / TDI / cenaře','in'],['pripominkyADTDS','Připomínky AD','in'],['stanoviskoAD','Stanovisko / vyjádření AD','in'],
-   ['stanoviskoTDI','Stanovisko TDI','in'],['schvalenoCM','Odsouhlasení CM','in'],['pokyn','Pokyn od investora','in'],['pripominkyOzn','Připomínky k návrhu oznámení','in'],
-   ['podpisCM','Podpis CM','in'],['podpisTDI','Podpis TDI','in'],['podpisAD','Podpis AD','in'],['podpisObjednatele','Podpis objednatele','in'],['cistopisOdIN','Čistopis od investora','in']]},
- {g:'📤 Poslali jsme',it:[['navrhOzn','Návrh oznámení (koncept mailem)','out'],['oznameni','Oznámení oficiálně (DS)','out'],['konceptZBV','Koncept ZBV na TDS','out'],
+ {g:'📥 Přišlo od nich',it:[['pripominkyZBV','Připomínky (TDS / TPO / cenař…)','in'],['pripominkyADTDS','Připomínky AD','in'],['stanoviskoAD','Stanovisko / vyjádření AD','in'],
+   ['stanoviskoTDI','Stanovisko TDI','in'],['schvalenoCM','Odsouhlasení TPO (tech. pomoc objednatele)','in'],['pokyn','Pokyn od investora','in'],['pripominkyOzn','Připomínky k návrhu oznámení','in'],
+   ['podpisCM','Podpis TPO','in'],['podpisTDI','Podpis TDI','in'],['podpisAD','Podpis AD','in'],['podpisObjednatele','Podpis objednatele','in'],['cistopisOdIN','Čistopis od investora','in']]},
+ {g:'📤 Poslali jsme',it:[['navrhOzn','Návrh oznámení (koncept mailem)','out'],['oznameni','Oznámení oficiálně (DS)','out'],['konceptZBV','Koncept ZBV odeslán (TDS / TPO / AD…)','out'],
    ['vyporadaniPripominek','Vypořádání připomínek / nová verze','out'],['predlozenoPodpis','Předloženo k podpisu','out'],['podpisZhotovitel','Podepsáno za MS','out']]},
  {g:'⏳ Čekání',it:[['#urg','Urgence (připomínáme se)','urg'],['#ceka','Čekáme na…','ceka'],['#nececka','Už se na nic nečeká','nececka']]}];
-var UD_URG=[['pripominkyZBV','připomínky TDS'],['pripominkyADTDS','připomínky AD'],['stanoviskoAD','stanovisko AD'],['stanoviskoTDI','stanovisko TDI'],['schvalenoCM','odsouhlasení CM'],['pokyn','pokyn investora'],['podpisObjednatele','podpis(y)']];
+var UD_URG=[['pripominkyZBV','připomínky TDS'],['pripominkyADTDS','připomínky AD'],['stanoviskoAD','stanovisko AD'],['stanoviskoTDI','stanovisko TDI'],['schvalenoCM','odsouhlasení TPO'],['pokyn','pokyn investora'],['podpisObjednatele','podpis(y)']];
 var UD={};
 function mojeJmeno(){var e=whoNow();if(!e)return '';var p=e.split('@')[0].split(/[._]/);var x=p[p.length-1]||'';return x.charAt(0).toUpperCase()+x.slice(1);}
 function openUdalost(sid,zid){var z=(DATA.zbv[sid]||{})[zid];if(!z)return;UD={sid:sid,zid:zid,typ:null};
@@ -2203,24 +2216,43 @@ function udTyp(id){var r=null;UD_TYPY.forEach(function(g){g.it.forEach(function(
 function udVyber(id){var t=udTyp(id);UD.typ=t;var z=DATA.zbv[UD.sid][UD.zid],st=DATA.stavby[UD.sid]||{},lide=st.lide||{},ja=mojeJmeno();
   $('modal').querySelectorAll('[data-udt]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-udt')===id);});
   var dnes=new Date().toISOString().slice(0,10),f='';
-  var role=/AD/.test(t.l)?lide.AD:(/TDI|TDS/.test(t.l)?lide.TDI:(/CM/.test(t.l)?lide.CM:(/investor|objednatel/i.test(t.l)?lide.objednatel:'')));
+  var role=/AD/.test(t.l)?lide.AD:(/TDI|TDS/.test(t.l)?lide.TDI:(/TPO|CM/.test(t.l)?lide.CM:(/investor|objednatel/i.test(t.l)?lide.objednatel:'')));
   if(t.smer==='ceka')f+='<label>Na co / na koho čekáme</label><input id="ud-ceka" placeholder="např. stanovisko AD, aby ŘSD vydal pokyn / podklad od geodeta" value="'+esc(String(z.cekaNa||'').split('\n').pop())+'">';
   else if(t.smer==='nececka')f+='<div style="font-size:13px;margin:8px 0">Vyčistí pole „⏳ čeká na" (teď: <b>'+esc(z.cekaNa||'— prázdné —')+'</b>). Appka pak „na čem to visí" odvodí sama.</div>';
   else{
     if(t.smer==='urg')f+='<label>Na co urgujeme</label><select id="ud-urg">'+UD_URG.map(function(u){return '<option value="'+u[0]+'">'+esc(u[1])+'</option>';}).join('')+'</select>';
-    f+='<div class="mgrid3"><div><label>Datum</label><input type="date" id="ud-dat" value="'+dnes+'"></div>'
+    f+='<div class="mgrid3"><div><label>Datum</label><input type="date" id="ud-dat" value="'+dnes+'"><label class="ud-bez"><input type="checkbox" id="ud-bezd" onchange="document.getElementById(\'ud-dat\').disabled=this.checked"> bez data – jen že to máme</label></div>'
       +'<div><label>Od koho</label><input id="ud-od" value="'+esc(t.smer==='in'?(role||''):ja)+'" placeholder="'+(t.smer==='in'?'např. Hrdina (AD)':'např. Svoboda')+'"></div>'
       +'<div><label>Komu</label><input id="ud-komu" value="'+esc(t.smer==='in'?ja:(t.smer==='urg'?'':(role||'')))+'" placeholder="'+(t.smer==='in'?'např. Svoboda':'např. Kaprel (TDI)')+'"></div></div>'
       +'<label>Poznámka (nepovinné)</label><input id="ud-pozn" placeholder="např. souhlasí bez připomínek / 3 připomínky k rozpočtu">';
     if(t.smer==='in'&&z.cekaNa)f+='<label class="m-zrus"><input type="checkbox" id="ud-clr" checked> vyčistit „⏳ čeká na: '+esc(String(z.cekaNa).split('\n').pop())+'" (už to přišlo)</label>';}
+  f=udExistujici()+f;
   $('ud-form').innerHTML=f;$('ud-form').classList.remove('hidden');$('ud-save').disabled=false;
+  $('ud-form').querySelectorAll('[data-udel]').forEach(function(b){b.onclick=function(){var q=b.getAttribute('data-udel').split('|');smazRadek(UD.sid,UD.zid,q[0],+q[1]);};});
   var fi=$('ud-form').querySelector('input:not([type=date]),select');if(fi&&!fi.value)fi.focus();}
+// co už je v buňce tabulky (všechny kroky daného sloupce) — s možností smazat chybný zápis
+function udExistujici(){var c=FAZE_FLAT.filter(function(x){return x.k===UD.colk;})[0];if(!c)return '';
+  var z=DATA.zbv[UD.sid][UD.zid],ids=(c.k==='pod'?PODP_IDS:c.ids).concat(c.half||[]),h='';
+  ids.forEach(function(id){var v=getVal(z,id);if(!v)return;String(v).split('\n').forEach(function(l,i){if(!l.trim())return;
+    h+='<div class="ud-ex"><span>'+esc(l)+'<small> · '+esc((COL_BY_ID[id]||{}).l||id)+'</small></span><button type="button" class="btn no" data-udel="'+id+'|'+i+'">✕ Smazat</button></div>';});});
+  return h?'<div class="ud-exh">Co tu už je <small>(chybný zápis smaž — jde vrátit v 📥 Změnách)</small></div>'+h+'<div class="ud-exh" style="margin-top:10px">Přidat další záznam</div>':'';}
+// obecná zalogovaná úprava ZBV (kvůli ↩ Vrátit v Změnách)
+function zmenZLog(sid,zid,fn,popisek){var z=DATA.zbv[sid]&&DATA.zbv[sid][zid];if(!z)return;var pred=jsonZ(z);fn(z);
+  if(db)db.ref('/zbv/'+sid+'/'+zid).set(z);
+  var id='r'+Date.now().toString(36),it={stav:'auto',zdroj:'rucne',predmet:popisek,odesilatel:whoNow()||'ručně',datum:dnesStr(),prijato:new Date().toISOString(),jistota:'vysoká',
+    navrh:{stavbaId:sid,zbvId:zid},zmena:{sid:sid,zid:zid,pred:pred,po:jsonZ(z),ts:Date.now(),kdo:whoNow()||''},autoTs:Date.now()};
+  DATA.inbox[id]=it;if(db)db.ref('/inbox/'+id).set(it);}
+function smazRadek(sid,zid,id,idx){var z=DATA.zbv[sid][zid],lines=String(getVal(z,id)||'').split('\n'),l=lines[idx];
+  if(!confirm('Smazat tento zápis?\n\n'+l+'\n\n(Jde vrátit v 📥 Změnách → ↩ Vrátit.)'))return;
+  zmenZLog(sid,zid,function(zz){lines.splice(idx,1);setVal(zz,id,lines.filter(function(x){return x.trim();}).join('\n'));},'Ruční smazání: '+((COL_BY_ID[id]||{}).l||id)+' – '+l.slice(0,60));
+  closeModal();renderTabulka();}
 function udUlozit(){var t=UD.typ;if(!t)return;var nv={stavbaId:UD.sid,zbvId:UD.zid};
   function v(id){var el=$(id);return el?el.value.trim():'';}
   if(t.smer==='ceka'){var c=v('ud-ceka');if(!c){alert('Napiš, na co se čeká.');return;}nv.cekaNa=c;}
   else if(t.smer==='nececka'){nv.cekaNa='';}
-  else{var d=v('ud-dat'),dm=d.match(/(\d{4})-(\d{2})-(\d{2})/),ds=dm?(+dm[3])+'.'+(+dm[2])+'.'+dm[1]:dnesStr();
+  else{var bez=$('ud-bezd')&&$('ud-bezd').checked,d=v('ud-dat'),dm=d.match(/(\d{4})-(\d{2})-(\d{2})/),ds=bez?'':(dm?(+dm[3])+'.'+(+dm[2])+'.'+dm[1]:dnesStr());
     var kdo=[v('ud-od'),v('ud-komu')].filter(Boolean).join(' > '),pz=v('ud-pozn');
+    if(bez)ds='✓ máme'+(kdo?' –':'');   // bez data: zapíše se jen, že to máme (buňka ✓, milník se posune)
     if(t.smer==='urg'){var u=v('ud-urg'),ul=(UD_URG.filter(function(x){return x[0]===u;})[0]||['',''])[1];
       nv.krok=u;nv.hodnota=(ds+' '+kdo).trim()+' (URGENCE — čekáme na '+ul+(pz?'; '+pz:'')+')';}
     else{nv.krok=t.id;nv.hodnota=(ds+' '+kdo).trim()+(pz?' ('+pz+')':'');var cl=$('ud-clr');if(cl&&cl.checked)nv.cekaNa='';}}
@@ -2318,7 +2350,9 @@ $('list').addEventListener('click',function(e){
   var es=e.target.closest('[data-eds]');if(es){openEditStavba(es.getAttribute('data-eds'));return;}
   var ar=e.target.closest('[data-arch]');if(ar){archiveStavba(ar.getAttribute('data-arch'));return;}
   var ph=e.target.closest('[data-pohled]');if(ph){setPohled(ph.getAttribute('data-pohled'));return;}
-  var fz=e.target.closest('[data-fz]');if(fz){var q=fz.getAttribute('data-fz').split('|');openUdalost(q[0],q[1]);udVyber(q[2]);return;}
+  var fz=e.target.closest('[data-fz]');if(fz){var q=fz.getAttribute('data-fz').split('|');
+    if(e.shiftKey&&fz.classList.contains('s-no')){zapisRucne({stavbaId:q[0],zbvId:q[1],krok:q[2],hodnota:'✓ máme'},'Ruční zápis: '+((COL_BY_ID[q[2]]||{}).l||q[2])+' (bez data)');renderTabulka();return;}
+    openUdalost(q[0],q[1]);UD.colk=q[3]||'';udVyber(q[2]);return;}
   var gt=e.target.closest('.ft-z[data-goto]');if(gt){POHLED='karty';try{localStorage.setItem('zbvPohled','karty');}catch(_){}gotoZbv(gt.getAttribute('data-goto'));return;}
   var ud=e.target.closest('[data-ud]');if(ud){var pu=ud.getAttribute('data-ud').split('|');openUdalost(pu[0],pu[1]);return;}
   var ed=e.target.closest('[data-ed]');if(ed){var p=ed.getAttribute('data-ed').split('|');openEditZbv(p[0],p[1]);return;}
@@ -2499,7 +2533,7 @@ if(DEMO_MODE){
 }
 // ── HLÍDÁNÍ NOVÉ VERZE: stará verze z cache prohlížeče může při potvrzení zahodit nová pole (stalo se se smluvní cenou).
 // Při každém nasazení ZVEDNI APP_VER. Appka si porovná svou verzi s tou na webu a nabídne obnovení.
-var APP_VER='2026-12-17d';
+var APP_VER='2026-12-17h';
 function checkNewVersion(){
   if(!/^https?:$/.test(location.protocol)||/localhost|127\.0\.0\.1/.test(location.host))return;
   fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){
