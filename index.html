@@ -1871,7 +1871,7 @@ function zapisRucne(nv,popisek){
 function updateInboxBadge(){var n=inboxNew().filter(function(o){return !autoApplyOn()||!autoEligible(o.i.navrh);}).length;var b=$('ibx-count');if(n){b.textContent=n;b.classList.remove('hidden');}else b.classList.add('hidden');}
 var IBX_F='vse';
 function jistKey(j){return String(j||'střední').toLowerCase().replace('í','i').replace('á','a').replace('ř','r').replace('č','c').replace('ž','z').replace('š','s');}
-function navrhPenize(nv){var a=[nv.hodnotaZBV?'hodnota '+fmtNum(toNum(nv.hodnotaZBV)):'',nv.skupina?'sk. '+nv.skupina:'',nv.smluvniCastka?'smluvní cena '+fmtNum(toNum(nv.smluvniCastka)):''];
+function navrhPenize(nv){var a=[nv.prepis?'přepis: '+Object.keys(nv.prepis).map(function(k){return ((COL_BY_ID[k]||{}).l||k)+' → '+(nv.prepis[k]===''||nv.prepis[k]==null?'(smazat)':nv.prepis[k]);}).join(', '):'',nv.hodnotaZBV?'hodnota '+fmtNum(toNum(nv.hodnotaZBV)):'',nv.skupina?'sk. '+nv.skupina:'',nv.smluvniCastka?'smluvní cena '+fmtNum(toNum(nv.smluvniCastka)):''];
   var n=normSkupiny(nv.skupiny);if(n)a.push('po skupinách: '+SKUP.filter(function(k){return n[k];}).map(function(k){return 'sk.'+k.slice(1)+' '+fmtNum((n[k].kl||0)-Math.abs(n[k].zp||0));}).join(', '));
   return a.filter(Boolean).join(' · ');}
 function zmenaRow(o){
@@ -1963,6 +1963,9 @@ function applyNavrh(nv){
   // doplň identifikaci i u EXISTUJÍCÍ ZBV: prázdné pole vyplň; číslo „?" přečísluj na skutečné
   ['SO','nazev','popis'].forEach(function(f){if(nv[f]&&!z[f])z[f]=nv[f];});
   if(nv.zbvCislo&&(!z.zbvCislo||z.zbvCislo==='?'))z.zbvCislo=nv.zbvCislo;
+  // explicitní PŘEPIS identifikace (přečíslování podle Excelu / ručně); prázdná hodnota = smazat. Jde vrátit (↩).
+  if(nv.prepis&&typeof nv.prepis==='object')['zbvCislo','pomocneCislo','oznameniCislo','nazev','SO'].forEach(function(f){
+    if(!(f in nv.prepis))return;var v=String(nv.prepis[f]==null?'':nv.prepis[f]).trim();if(v)z[f]=v;else delete z[f];});
   // víc oznámení do JEDNÉ ZBV → čísla oznámení PŘIDÁVEJ (neduplikuj), ne přepisuj
   if(nv.oznameniCislo){var cur=String(z.oznameniCislo||'').trim();
     var parts=cur.split(/[,;]\s*|\s+/).filter(Boolean);
@@ -2496,7 +2499,7 @@ if(DEMO_MODE){
 }
 // ── HLÍDÁNÍ NOVÉ VERZE: stará verze z cache prohlížeče může při potvrzení zahodit nová pole (stalo se se smluvní cenou).
 // Při každém nasazení ZVEDNI APP_VER. Appka si porovná svou verzi s tou na webu a nabídne obnovení.
-var APP_VER='2026-12-17c';
+var APP_VER='2026-12-17d';
 function checkNewVersion(){
   if(!/^https?:$/.test(location.protocol)||/localhost|127\.0\.0\.1/.test(location.host))return;
   fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){
