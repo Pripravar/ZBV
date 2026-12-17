@@ -157,6 +157,20 @@
   .zhead{display:flex;align-items:center;gap:9px;padding:10px 12px;cursor:pointer;flex-wrap:wrap}
   .zbadge{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;color:#fff;white-space:nowrap}
   .zbadge.b-ozn{background:#7c3aed}
+  .ud-chips .fchip.on,.zm-fil .fchip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .ud-g{font-size:12px;font-weight:700;color:var(--muted);margin:10px 0 4px} .ud-chips{display:flex;flex-wrap:wrap;gap:5px}
+  #ud-form{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
+  .zm-sec{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;margin:18px 0 8px;flex-wrap:wrap} .zm-fil{display:flex;gap:5px;margin-left:auto;flex-wrap:wrap}
+  .zm-den{font-size:12px;color:var(--muted);font-weight:600;margin:12px 0 4px;text-transform:capitalize}
+  .zm-row{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:9px 12px;margin-bottom:6px}
+  .zm-row.nejiste{border-left:4px solid #f59e0b} .zm-row.vraceno{opacity:.55}
+  .zm-main{flex:1;min-width:0} .zm-main[data-goto]{cursor:pointer} .zm-main[data-goto]:hover .zm-h b{text-decoration:underline}
+  .zm-h{font-size:13px} .zm-st{color:var(--muted)} .zm-co{font-size:13px;margin-top:3px;line-height:1.45}
+  .zm-why{font-size:11.5px;color:var(--muted);margin-top:4px} .zm-meta{font-size:11.5px;color:var(--muted);margin-top:3px} .zm-meta a{color:var(--accent)}
+  .zm-tag{font-size:11px;font-weight:600;background:var(--line);border-radius:999px;padding:1px 7px;margin-left:4px} .zm-tag.warn{background:#fef3c7;color:#92400e}
+  .zm-acts{display:flex;flex-direction:column;gap:4px} .zm-acts .btn{white-space:nowrap}
+  .ibx-proc{font-size:12px;color:#92400e;margin-bottom:6px}
+  .zcard.flash{box-shadow:0 0 0 3px var(--accent);transition:box-shadow .3s}
   .zsec{margin:14px 0 6px} .zsec-h{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);padding:6px 4px;border-bottom:1px solid var(--line);margin-bottom:8px;flex-wrap:wrap}
   .zsec-h[data-zsec]{cursor:pointer;user-select:none} .zsec-h[data-zsec]:hover{color:var(--txt)}
   .zsec-h b{color:var(--txt);font-size:14px} .zsec-ar{width:12px;display:inline-block}
@@ -480,9 +494,10 @@
   <a class="btn hub-btn" href="https://pripravar.github.io/OZ-JIH/" title="Zpět na rozcestník aplikací">‹ Aplikace</a>
   <div><h1>ZBV — přehled změn během výstavby</h1><div class="sub" id="updated">M - SILNICE a.s.</div></div>
   <div class="spacer"></div>
-  <div class="seg" id="view"><button data-v="tabulka" class="on">📋 Tabulka</button><button data-v="prehled">📊 Přehled</button><button data-v="porady">🗓️ Porady</button><button data-v="oznameni">📄 Oznámení</button><button data-v="schranka">📥 Schránka<span id="ibx-count" class="ibadge hidden">0</span></button></div>
+  <div class="seg" id="view"><button data-v="tabulka" class="on">📋 Tabulka</button><button data-v="prehled">📊 Přehled</button><button data-v="porady">🗓️ Porady</button><button data-v="oznameni">📄 Oznámení</button><button data-v="schranka" title="Změny z mailů — zapisují se samy, jdou vrátit">📥 Změny<span id="ibx-count" class="ibadge hidden">0</span></button></div>
   <button class="btn" id="exp-data" title="Stáhnout zálohu všech dat (stavby, ZBV, zápis, poznámky) jako JSON">⬇️ Záloha</button>
   <button class="btn" id="theme-toggle" title="Přepnout světlý / tmavý režim">🌙</button>
+  <a class="btn" href="stara.html" title="Verze appky před revizí 12/2026 — pracuje se stejnými daty" style="text-decoration:none">↩ Předchozí verze</a>
   <button class="btn" id="logout">Odhlásit</button>
 </header>
 
@@ -865,7 +880,7 @@ function skupinaStr(z){var g=skupinyZ(z);if(!g)return String(getVal(z,'skupina')
 function limPrispevek(g){return {c30:(g.s3.kl+g.s3.zp)+(g.s4.kl+g.s4.zp),c15:Math.abs(g.s5.zp)+g.s5.kl};}
 // má ZBV nějakou cenu (hodnotu / kladné / záporné změny / rozpis po skupinách — i odhad z oznámení)?
 // Samé nuly (typicky prázdné místo převzaté z Excelu) = cena NENÍ.
-function maCenu(z){return !!skupinyZ(z)||['hodnotaZBV','zmenyKladne','zmenyZaporne'].some(function(id){var v=toNum(getVal(z,id));return v!=null&&v!==0;});}
+function maCenu(z){return !!skupinyZ(z)||['hodnotaZBV','zmenyKladne','zmenyZaporne','sk34k','sk34z','sk5k','sk5z','sk1k','sk1z'].some(function(id){var v=toNum(getVal(z,id));return v!=null&&v!==0;});}
 // strop limitu sk. 5 (§222 odst. 4 — finanční limit dle roku; ŘSD tabulka „Přehled zařazení změn do skupin")
 var LIMIT5_MAX=134764000, LIMIT5_MAX_OD='1.1.2026';
 // do které „vrstvy" čerpání ZBV patří (podle milníku): čistopis = daný; koncept = v řešení; oznámení = předpoklad (odhad)
@@ -875,9 +890,12 @@ function limity(s,sid){
   var g34={cist:0,konc:0,ozn:0},g5={cist:0,konc:0,ozn:0};
   zbvOrdered(sid).forEach(function(o){
     if(o.z.zruseno)return;   // zrušené ZBV se do limitu nepočítají
-    if(!maCenu(o.z))bezCeny++;
+    if(!maCenu(o.z)&&effStav(o.z)!=='hotovo')bezCeny++;   // hotové staré ZBV z Excelu nehlásit
     var t=limTier(o.z),g=skupinyZ(o.z);
     if(g){var p=limPrispevek(g);g34[t]+=p.c30;g5[t]+=p.c15;return;}   // přesně podle rozpisu z přílohy 10
+    // starší data z Excelu: sloupce „Sk3+4 +/−", „Sk5 +/−" → stejně přesné jako rozpis
+    var L34k=toNum(getVal(o.z,'sk34k')),L34z=toNum(getVal(o.z,'sk34z')),L5k=toNum(getVal(o.z,'sk5k')),L5z=toNum(getVal(o.z,'sk5z'));
+    if([L34k,L34z,L5k,L5z].some(function(x){return x;})){g34[t]+=Math.abs(L34k||0);g5[t]+=Math.abs(L5z||0)+Math.abs(L5k||0);return;}   // záporné sk.3+4 NEodečítám — ze starých sloupců nejde poznat, jestli s kladnými souvisejí (opatrně)
     // bez rozpisu: 1 skupina + hodnota ZBV (abs)
     var sk=String(getVal(o.z,'skupina')||'').trim();
     var abs=Math.abs(toNum(getVal(o.z,'hodnotaZBV'))||0);if(!abs)return;
@@ -951,7 +969,7 @@ function renderTabulka(){
   if(L.sc.rucne!=null)metr+='<div class="lim-warn">⚠️ Ručně zadaná cena díla u stavby (<b>'+fmtNum(L.sc.rucne)+' Kč</b>) nesedí se smluvní cenou z přílohy 10 (<b>'+fmtNum(L.cena)+' Kč</b>) — limity počítám z <b>přílohy 10</b>. Zkontroluj a případně oprav v „upravit stavbu".</div>';
   if(L.sc.varianty>1)metr+='<div class="lim-warn">⚠️ ZBV této stavby uvádějí v příloze 10 <b>'+L.sc.varianty+' různé smluvní ceny</b> — beru nejčastější ('+fmtNum(L.cena)+' Kč). Zkontroluj pole „smluvní částka" u ZBV.</div>';
   if(L.nerozp.length)metr+='<div class="lim-warn">⚠️ <b>'+esc(L.nerozp.join(', '))+'</b> má víc skupin (3/4 i 5), ale <b>bez rozpisu částek</b> — celou hodnotu teď počítám do obou limitů (opatrně). Doplň rozpis po skupinách z přílohy 10 v „upravit ZBV".</div>';
-  if(L.bezCeny>0)metr+='<div class="lim-warn">💰 <b>'+L.bezCeny+' ZBV nemá žádnou cenu</b> (ani odhad z oznámení) — v čerpání limitu chybí, takže <b>„zbývá" je ve skutečnosti méně</b>. Doplň hodnotu / odhad přes „upravit ZBV" (karty označené 💰 bez ceny).</div>';
+  if(L.bezCeny>0)metr+='<div class="lim-warn">💰 <b>'+L.bezCeny+' rozpracovaných ZBV / oznámení nemá žádnou cenu</b> (ani odhad z oznámení) — v čerpání limitu chybí, takže <b>„zbývá" je ve skutečnosti méně</b>. Doplň hodnotu / odhad přes „upravit ZBV" (karty označené 💰 bez ceny).</div>';
   if(L.cena!=null&&L.bezSk.n>0)metr+='<div class="lim-warn">⚠️ <b>'+L.bezSk.n+' ZBV má hodnotu, ale nezařazenou skupinu</b> ('+fmtNum(L.bezSk.sum)+' Kč) — nepočítá se do limitu. Zařaď je přes „upravit ZBV" → pole <b>skupina</b>, ať vidíš skutečně zbývající limit na další změny.</div>';
   // součty po stavech v této stavbě (počet · peníze)
   var STS=[['evidovano','Evidováno'],['vproces','V přípravě'],['bezprogresu','Na připomínkách u objednatele'],['hotovo','Hotovo (lze fakturovat)']];
@@ -1028,7 +1046,7 @@ function zbvCard(sid,zid,z){
   var amt='';var kl=fmtNum(getVal(z,'zmenyKladne')),zp=toNum(getVal(z,'zmenyZaporne'));
   if(kl)amt+='<span class="p">+'+kl+'</span> ';if(zp)amt+='<span class="n">−'+fmtNum(Math.abs(zp))+'</span>';
   if(!amt&&toNum(getVal(z,'hodnotaZBV'))!=null)amt='<span>'+fmtNum(getVal(z,'hodnotaZBV'))+'</span>';
-  if(!maCenu(z)&&!z.zruseno)amt='<span class="zbezceny" title="Téměř každá ZBV (i oznámení) má mít cenu / odhad — bez ní je limit §222 podhodnocený. Doplň přes „upravit ZBV".">💰 bez ceny</span>';
+  if(!maCenu(z)&&!z.zruseno&&effStav(z)!=='hotovo')amt='<span class="zbezceny" title="Téměř každá ZBV (i oznámení) má mít cenu / odhad — bez ní je limit §222 podhodnocený. Doplň přes „upravit ZBV".">💰 bez ceny</span>';
   var meta=[];if(getVal(z,'SO'))meta.push('SO '+getVal(z,'SO'));if(getVal(z,'resitel'))meta.push('řeší '+getVal(z,'resitel'));if(skupinaStr(z))meta.push('sk. '+skupinaStr(z));
   var dny=lastKrokDays(z);
   var vazne=(st==='bezprogresu'&&dny!=null)?'<span class="vazne-badge">⏳ u objednatele '+dny+' dní</span>':'';
@@ -1077,7 +1095,7 @@ function zbvDetail(sid,zid,z){
     var tag=wait?' · <b>poslední — čeká se na reakci</b>':(isLast?' · <b>poslední</b>':(urgDone?' · <b>urgence — vyřízeno</b> ('+(odp?'odpověď přišla '+esc(firstDate(nxt.v)):'dál se pokračovalo '+esc(firstDate(nxt?nxt.v:''))+'; odpověď přišla mimo schránku')+')':(urgOpen?' · <b>urgence — stále bez odpovědi</b>':'')));
     return '<div class="tl-item'+(isLast?' last':'')+(wait?' wait':'')+(urgDone?' urgdone':'')+(urgOpen?' urgopen':'')+'"><div class="tl-lab">'+esc(PHASE_LBL[it.c.g]+' · '+it.c.l)+tag+'</div><div class="tl-val">'+esc(it.v)+'</div></div>';}).join('');
   h+=tl?'<div class="tl">'+tl+'</div>':'<div class="tl-empty">Zatím žádné kroky — doplní se z mailů, nebo dopiš přes „upravit".</div>';
-  h+='<div class="zacts"><button class="btn" data-ed="'+sid+'|'+zid+'">✏️ upravit / doplnit</button>'
+  h+='<div class="zacts"><button class="btn btn-add" data-ud="'+sid+'|'+zid+'">＋ Zapsat událost</button><button class="btn" data-ed="'+sid+'|'+zid+'">✏️ upravit / doplnit</button>'
     +'<button class="btn" data-del="'+sid+'|'+zid+'" style="color:var(--neg)">✕ smazat</button></div>';
   return h+'</div>';
 }
@@ -1719,52 +1737,119 @@ function bilanceHtml(){
 }
 
 // ╔══════════════════════ SCHRÁNKA (inbox) ══════════════════════╗
-function inboxNew(){return Object.keys(DATA.inbox).map(function(id){return {id:id,i:DATA.inbox[id]};}).filter(function(o){return (o.i.stav||'novy')==='novy';});}
-function inboxAuto(){return Object.keys(DATA.inbox).map(function(id){return {id:id,i:DATA.inbox[id]};}).filter(function(o){return (o.i.stav)==='auto';}).sort(function(a,b){return (b.i.autoTs||0)-(a.i.autoTs||0);}).slice(0,40);}
-// AUTOMATICKÝ ZÁPIS jistých návrhů do tabulky (default zapnuto; sdílené přes /meta/autoApply)
+// ═══ ZMĚNY Z MAILŮ ═══ (revize 12/2026)
+// Návrhy z mailů se ZAPISUJÍ SAMY a hned. Každý zápis si pamatuje stav ZBV PŘED a PO → jde kdykoliv vrátit (↩).
+// Ručně (sekce „Potřebuje tebe") zůstává jen: nerozpoznaná stavba, a návrh s nv.rucne (zrušení / přečíslování ZBV).
+// skok na konkrétní ZBV (z Změn / odkazu): otevře stavbu, rozbalí sekci i kartu a odroluje k ní
+function gotoZbv(key){var q=key.split('|'),sid=q[0],zid=q[1];if(!DATA.stavby[sid])return;
+  FILTER.stavba=sid;FILTER.q='';var se=$('search');if(se)se.value='';EXPANDED[zbvKey(sid,zid)]=true;
+  setView('tabulka');[].forEach.call($('view').querySelectorAll('button'),function(x){x.classList.toggle('on',x.getAttribute('data-v')==='tabulka');});
+  setTimeout(function(){var el=document.querySelector('[data-toggle="'+sid+'|'+zid+'"]');if(el){el.scrollIntoView({block:'center'});var c=el.closest('.zcard');if(c){c.classList.add('flash');setTimeout(function(){c.classList.remove('flash');},1600);}}},60);}
+function inboxAll(){return Object.keys(DATA.inbox||{}).map(function(id){return {id:id,i:DATA.inbox[id]};}).filter(function(o){return o.i&&typeof o.i==='object';});}
+function inboxNew(){return inboxAll().filter(function(o){return (o.i.stav||'novy')==='novy';});}
 function autoApplyOn(){return !(DATA.meta&&DATA.meta.autoApply===false);}
 function setAutoApply(on){DATA.meta=DATA.meta||{};DATA.meta.autoApply=!!on;if(db)db.ref('/meta/autoApply').set(!!on);if(on)autoApplyInbox();renderInbox();updateInboxBadge();if(!db)renderTabulka();}
-// jistý = vysoká jistota + známá EXISTUJÍCÍ ZBV + jen záznam kroku (NE peníze, NE nová ZBV). Ostatní nech ručně.
-function autoEligible(nv,jistota){
-  if(!nv)return false;
-  if(String(jistota||'').toLowerCase().indexOf('vysok')===-1)return false;
-  if(!nv.stavbaId||nv.stavbaId==='?'||!DATA.stavby[nv.stavbaId])return false;
-  if(!nv.zbvId||nv.zbvId==='new')return false;
-  if(!(DATA.zbv[nv.stavbaId]&&DATA.zbv[nv.stavbaId][nv.zbvId]))return false;
-  if(nv.zmenyZaporne||nv.zmenyKladne||nv.hodnotaZBV||nv.skupina||normSkupiny(nv.skupiny))return false;
-  // smluvní cena z přílohy 10: automaticky jen když SEDÍ s tou, co už stavba má; jiná/nová → ruční potvrzení
-  if(nv.smluvniCastka!=null&&nv.smluvniCastka!==''){var _sc=smluvniCena(DATA.stavby[nv.stavbaId],nv.stavbaId).cena,_nv=toNum(nv.smluvniCastka);
-    if(_sc==null||_nv==null||Math.abs(_sc-_nv)>1)return false;}
-  if(!(nv.krok&&nv.hodnota))return false;
-  return true;}
+// co se NESMÍ zapsat samo (potřebuje člověka)
+function potrebujeTebe(nv){
+  if(!nv)return 'prázdný návrh';
+  if(!nv.stavbaId||nv.stavbaId==='?'||!DATA.stavby[nv.stavbaId])return 'nerozpoznaná stavba';
+  if(nv.rucne)return 'citlivá změna (zrušení / přečíslování)';
+  if(nv.zbvId&&nv.zbvId!=='new'&&!(DATA.zbv[nv.stavbaId]&&DATA.zbv[nv.stavbaId][nv.zbvId]))return 'ZBV už neexistuje';
+  return '';}
+function autoEligible(nv){return !potrebujeTebe(nv);}
+function jsonZ(z){return z?JSON.stringify(z):'';}
+// zapíše návrh a uloží stav PŘED/PO (kvůli ↩ vrácení)
+function applyLogged(id,stav){
+  var i=DATA.inbox[id];if(!i)return null;var nv=i.navrh||{};
+  var sid=nv.stavbaId,zid0=(nv.zbvId&&nv.zbvId!=='new')?nv.zbvId:null;
+  var pred=zid0?jsonZ((DATA.zbv[sid]||{})[zid0]):'';
+  var res=applyNavrh(nv);if(!res)return null;
+  var zm={sid:res.sid,zid:res.zid,pred:pred,po:jsonZ(DATA.zbv[res.sid][res.zid]),ts:Date.now(),kdo:whoNow()||''};
+  i.stav=stav;i.zmena=zm;if(stav==='auto')i.autoTs=zm.ts;
+  if(db)db.ref('/inbox/'+id).update({stav:stav,zmena:zm,autoTs:i.autoTs||null});
+  return res;}
+// automatický zápis — přes transakci, ať dva otevřené prohlížeče nezapíšou totéž dvakrát
 function autoApplyInbox(){
   if(!autoApplyOn())return 0;var n=0;
-  Object.keys(DATA.inbox||{}).forEach(function(id){var i=DATA.inbox[id];if(!i||(i.stav||'novy')!=='novy')return;
-    var nv=i.navrh||{};if(!autoEligible(nv,i.jistota))return;
-    var res=applyNavrh(nv);if(res){i.stav='auto';i.autoTs=Date.now();if(db){db.ref('/inbox/'+id+'/stav').set('auto');db.ref('/inbox/'+id+'/autoTs').set(i.autoTs);}n++;}});
+  inboxNew().forEach(function(o){if(!autoEligible(o.i.navrh))return;var id=o.id;
+    if(!db){applyLogged(id,'auto');n++;return;}
+    if(APPLYING[id])return;APPLYING[id]=true;
+    db.ref('/inbox/'+id+'/stav').transaction(function(cur){return (cur==null||cur==='novy')?'zapisuji':undefined;},function(err,ok){
+      if(!err&&ok){var r=applyLogged(id,'auto');if(!r)db.ref('/inbox/'+id+'/stav').set('novy');}
+      delete APPLYING[id];});
+    n++;});
   return n;}
-function updateInboxBadge(){var n=inboxNew().length;var b=$('ibx-count');if(n){b.textContent=n;b.classList.remove('hidden');}else b.classList.add('hidden');}
+var APPLYING={};
+// ↩ vrátit změnu: obnoví ZBV do stavu PŘED (nová ZBV se smaže)
+function inboxUndo(id){
+  var i=DATA.inbox[id];if(!i||!i.zmena)return;var zm=i.zmena,cur=(DATA.zbv[zm.sid]||{})[zm.zid];
+  if(cur&&jsonZ(cur)!==zm.po&&!confirm('Tahle ZBV se od té doby ještě změnila (další zápis nebo ruční úprava).\nVrácení ji vrátí do stavu PŘED touto změnou — přepíše i ty pozdější úpravy.\n\nPokračovat?'))return;
+  DATA.zbv[zm.sid]=DATA.zbv[zm.sid]||{};
+  if(zm.pred){var z=JSON.parse(zm.pred);DATA.zbv[zm.sid][zm.zid]=z;if(db)db.ref('/zbv/'+zm.sid+'/'+zm.zid).set(z);}
+  else{delete DATA.zbv[zm.sid][zm.zid];if(db)db.ref('/zbv/'+zm.sid+'/'+zm.zid).remove();}
+  i.stav='vraceno';i.vracenoTs=Date.now();if(db)db.ref('/inbox/'+id).update({stav:'vraceno',vracenoTs:i.vracenoTs});
+  if(!db){renderInbox();renderTabulka();}}
+// ručně zapsaná událost (z karty ZBV) — jde přes stejný deník, takže je vidět ve Změnách a jde vrátit
+function zapisRucne(nv,popisek){
+  var id='r'+Date.now().toString(36);
+  var it={stav:'novy',zdroj:'rucne',predmet:popisek||'Ruční zápis',odesilatel:whoNow()||'ručně',datum:dnesStr(),prijato:new Date().toISOString(),jistota:'vysoká',navrh:nv};
+  DATA.inbox[id]=it;if(db)db.ref('/inbox/'+id).set(it);
+  var r=applyLogged(id,'auto');if(!db){renderTabulka();updateInboxBadge();}return r;}
+function updateInboxBadge(){var n=inboxNew().filter(function(o){return !autoApplyOn()||!autoEligible(o.i.navrh);}).length;var b=$('ibx-count');if(n){b.textContent=n;b.classList.remove('hidden');}else b.classList.add('hidden');}
+var IBX_F='vse';
+function jistKey(j){return String(j||'střední').toLowerCase().replace('í','i').replace('á','a').replace('ř','r').replace('č','c').replace('ž','z').replace('š','s');}
+function navrhPenize(nv){var a=[nv.hodnotaZBV?'hodnota '+fmtNum(toNum(nv.hodnotaZBV)):'',nv.skupina?'sk. '+nv.skupina:'',nv.smluvniCastka?'smluvní cena '+fmtNum(toNum(nv.smluvniCastka)):''];
+  var n=normSkupiny(nv.skupiny);if(n)a.push('po skupinách: '+SKUP.filter(function(k){return n[k];}).map(function(k){return 'sk.'+k.slice(1)+' '+fmtNum((n[k].kl||0)-Math.abs(n[k].zp||0));}).join(', '));
+  return a.filter(Boolean).join(' · ');}
+function zmenaRow(o){
+  var i=o.i,nv=i.navrh||{},zm=i.zmena||{},sid=zm.sid||nv.stavbaId,zid=zm.zid||nv.zbvId;
+  var z=(DATA.zbv[sid]||{})[zid],st=DATA.stavby[sid]||{};
+  var zl=z?zbvLabel(z):(zm.po?zbvLabel(JSON.parse(zm.po)):'ZBV');
+  var krokL=nv.krok&&COL_BY_ID[nv.krok]?COL_BY_ID[nv.krok].l:'';
+  var jk=jistKey(i.jistota),nejiste=jk==='nizka'&&i.stav==='auto',vr=i.stav==='vraceno',rucne=i.zdroj==='rucne';
+  var co=[krokL?'<b>'+esc(krokL)+'</b>: '+esc(nv.hodnota||''):'',nv.cekaNa!=null?'⏳ '+(String(nv.cekaNa).trim()?esc(nv.cekaNa):'<i>už se nečeká</i>'):'',navrhPenize(nv)?'💰 '+esc(navrhPenize(nv)):'',(!nv.zbvId||nv.zbvId==='new')?'🆕 nová ZBV'+(nv.nazev?' „'+esc(nv.nazev)+'"':''):''].filter(Boolean).join('<br>');
+  return '<div class="zm-row'+(nejiste?' nejiste':'')+(vr?' vraceno':'')+'">'
+    +'<div class="zm-main"'+(z?' data-goto="'+sid+'|'+zid+'" title="otevřít ZBV"':'')+'>'
+      +'<div class="zm-h"><span class="zm-st">'+esc(st.nazev||'?')+'</span> · <b>'+esc(zl)+'</b>'+(z&&z.nazev?' '+esc(z.nazev):'')
+      +(rucne?' <span class="zm-tag">✍️ ručně</span>':'')+(nejiste&&!vr?' <span class="zm-tag warn">nejisté — mrkni</span>':'')+(vr?' <span class="zm-tag">↩ vráceno</span>':'')+(i.stav==='aplikovano'?' <span class="zm-tag">potvrzeno ručně</span>':'')+'</div>'
+      +'<div class="zm-co">'+(co||'<i>bez změny dat</i>')+'</div>'
+      +((i.surovyVytah&&!rucne)?'<div class="zm-why">'+esc(i.surovyVytah)+'</div>':'')
+      +'<div class="zm-meta">'+esc(i.predmet||'')+(i.odesilatel?' · '+esc(i.odesilatel):'')+(i.gmailLink?' · <a href="'+esc(i.gmailLink)+'" target="_blank">otevřít mail</a>':'')+'</div>'
+    +'</div>'
+    +'<div class="zm-acts">'+(i.zmena&&!vr?'<button class="btn" data-iundo="'+o.id+'" title="vrátit ZBV do stavu před touto změnou">↩ Vrátit</button>':'')
+      +(z?'<button class="btn" data-ed="'+sid+'|'+zid+'">✏️ Opravit</button>':'')+'</div>'
+  +'</div>';}
 function renderInbox(){
-  var arr=inboxNew().sort(function(a,b){return (b.i.prijato||'').localeCompare(a.i.prijato||'');});
-  var aOn=autoApplyOn(),auto=inboxAuto();
-  var top='<div class="ibx-top"><label class="ibx-tog"><input type="checkbox" id="ibx-auto"'+(aOn?' checked':'')+'><span>⚡ Jisté návrhy zapisovat do tabulky automaticky</span></label>'
-    +'<div class="ibx-tsub">'+(aOn
-      ?'Zapisují se samy jen <b>jisté záznamy</b>: vysoká jistota + známá ZBV + jen datum/komunikace (NE peníze, NE nová ZBV). Všechno ostatní čeká tady na tvé potvrzení.'
-      :'Vše čeká na ruční potvrzení.')+'</div></div>';
-  if(auto.length){top+='<details class="ibx-autobox"><summary>✅ Automaticky zapsáno: '+auto.length+' (k nahlédnutí)</summary><div class="ibx-autolist">'
-    +auto.map(function(o){var i=o.i,nv=i.navrh||{};return '<div class="ibx-autorow" data-side="'+esc(nv.stavbaId||'')+'"><b>'+esc((DATA.stavby[nv.stavbaId]||{}).nazev||'')+'</b> · ZBV '+esc(getVal((DATA.zbv[nv.stavbaId]||{})[nv.zbvId]||{},'zbvCislo')||nv.zbvId||'')+' · '+esc((COL_BY_ID[nv.krok]||{}).l||nv.krok||'')+': '+esc(nv.hodnota||'')+'</div>';}).join('')
-    +'</div></details>';}
-  if(!arr.length){$('inbox').innerHTML=top+'<div class="empty">Žádné nové návrhy k potvrzení. 👍</div>';return;}
-  var html=top+'<div class="ibx">';
-  arr.forEach(function(o){
+  var aOn=autoApplyOn(),vse=inboxAll();
+  var ceka=vse.filter(function(o){return (o.i.stav||'novy')==='novy'&&(!aOn||!autoEligible(o.i.navrh));});
+  var hist=vse.filter(function(o){return /^(auto|aplikovano|vraceno)$/.test(o.i.stav||'');})
+    .sort(function(a,b){return ((b.i.zmena&&b.i.zmena.ts)||b.i.autoTs||Date.parse(b.i.prijato||'')||0)-((a.i.zmena&&a.i.zmena.ts)||a.i.autoTs||Date.parse(a.i.prijato||'')||0);});
+  var nNej=hist.filter(function(o){return jistKey(o.i.jistota)==='nizka'&&o.i.stav==='auto';}).length;
+  if(IBX_F==='nejiste')hist=hist.filter(function(o){return jistKey(o.i.jistota)==='nizka'&&o.i.stav==='auto';});
+  else if(IBX_F==='rucne')hist=hist.filter(function(o){return o.i.zdroj==='rucne';});
+  else if(IBX_F==='vraceno')hist=hist.filter(function(o){return o.i.stav==='vraceno';});
+  var h='<div class="ibx-top"><label class="ibx-tog"><input type="checkbox" id="ibx-auto"'+(aOn?' checked':'')+'><span>⚡ Změny z mailů zapisovat do tabulky hned (bez potvrzování)</span></label>'
+    +'<div class="ibx-tsub">'+(aOn?'Všechno se zapíše samo. Když něco nesedí, dej u změny <b>↩ Vrátit</b> (ZBV se vrátí přesně do stavu před ní) nebo <b>✏️ Opravit</b>. Ručně řešíš jen to, co je v „Potřebuje tebe".'
+      :'Vypnuto — každý návrh čeká na ruční potvrzení (dřívější režim).')+'</div></div>';
+  if(ceka.length){h+='<div class="zm-sec">🙋 Potřebuje tebe <span class="zsec-n">'+ceka.length+'</span></div><div class="ibx">';
+    ceka.sort(function(a,b){return (b.i.prijato||'').localeCompare(a.i.prijato||'');}).forEach(function(o){h+=inboxCardHtml(o,aOn?potrebujeTebe(o.i.navrh):'');});h+='</div>';}
+  h+='<div class="zm-sec">📝 Co se zapsalo <span class="zm-fil">'
+    +[['vse','Vše'],['nejiste','Nejisté'+(nNej?' ('+nNej+')':'')],['rucne','Ručně zapsané'],['vraceno','Vrácené']].map(function(f){return '<button class="fchip'+(IBX_F===f[0]?' on':'')+'" data-ibxf="'+f[0]+'">'+f[1]+'</button>';}).join('')+'</span></div>';
+  if(!hist.length)h+='<div class="empty">Zatím nic.</div>';
+  else{var den='';hist.slice(0,300).forEach(function(o){var ts=(o.i.zmena&&o.i.zmena.ts)||o.i.autoTs||Date.parse(o.i.prijato||'')||0;
+      var d=ts?new Date(ts).toLocaleDateString('cs-CZ',{weekday:'short',day:'numeric',month:'numeric',year:'numeric'}):'starší';
+      if(d!==den){den=d;h+='<div class="zm-den">'+esc(d)+'</div>';}h+=zmenaRow(o);});}
+  $('inbox').innerHTML=h;}
+// karta návrhu, který čeká na člověka (dřívější podoba Schránky)
+function inboxCardHtml(o,proc){
     var i=o.i,nv=i.navrh||{};
     var sName=nv.stavbaId&&DATA.stavby[nv.stavbaId]?DATA.stavby[nv.stavbaId].nazev:(nv.stavbaId==='?'||!nv.stavbaId?'⚠️ nerozpoznaná stavba':nv.stavbaId);
     var zLabel=nv.zbvId==='new'||!nv.zbvId?'🆕 NOVÁ ZBV':('ZBV '+(getVal((DATA.zbv[nv.stavbaId]||{})[nv.zbvId]||{},'zbvCislo')||nv.zbvId));
     var krokL=nv.krok&&COL_BY_ID[nv.krok]?COL_BY_ID[nv.krok].l:(nv.krok||'—');
-    var jist=(i.jistota||'střední').toLowerCase().replace('í','i').replace('á','a').replace('ř','r').replace('č','c').replace('ž','z').replace('š','s');
+    var jist=jistKey(i.jistota);
     var noStavba=!nv.stavbaId||nv.stavbaId==='?'||!DATA.stavby[nv.stavbaId];
-    var low=jist==='nizka'||noStavba;
-    html+='<div class="icard'+(low?' low':'')+'">'
+    return '<div class="icard low">'
+      +(proc?'<div class="ibx-proc">Proč ručně: <b>'+esc(proc)+'</b></div>':'')
       +'<div class="ih"><span class="subj">'+esc(i.predmet||'(bez předmětu)')+'</span><span class="jist '+jist+'">jistota: '+esc(i.jistota||'střední')+'</span></div>'
       +'<div class="meta">'+esc(i.odesilatel||'')+' · '+esc(i.datum||i.prijato||'')+(i.gmailLink?' · <a href="'+esc(i.gmailLink)+'" target="_blank" style="color:var(--accent)">otevřít mail</a>':'')+'</div>'
       +'<div class="navrh">'
@@ -1772,32 +1857,20 @@ function renderInbox(){
         +'<div><span class="k">ZBV:</span> <b>'+esc(zLabel)+'</b></div>'
         +'<div><span class="k">Krok:</span> <b>'+esc(krokL)+'</b></div>'
         +'<div><span class="k">Hodnota:</span> <b>'+esc(nv.hodnota||'')+'</b></div>'
-        +(normSkupiny(nv.skupiny)?'<div><span class="k">Po skupinách:</span> '+(function(){var n=normSkupiny(nv.skupiny);return SKUP.filter(function(k){return n[k];}).map(function(k){var g=n[k];
-            return 'sk. <b>'+k.slice(1)+'</b>: '+[g.kl?'+'+fmtNum(g.kl):'',g.zp?'−'+fmtNum(Math.abs(g.zp)):'',g.zpn?'(nesouvis. −'+fmtNum(Math.abs(g.zpn))+')':''].filter(Boolean).join(' ');}).join(' · ');})()+'</div>':'')
-        +((nv.hodnotaZBV||nv.zmenyKladne||nv.zmenyZaporne||nv.skupina||nv.smluvniCastka)?'<div><span class="k">Peníze:</span> '+[
-            nv.hodnotaZBV?'hodnota ZBV <b>'+esc(fmtNum(toNum(nv.hodnotaZBV)))+'</b>':'',
-            nv.zmenyKladne?'kladné '+esc(fmtNum(toNum(nv.zmenyKladne))):'',
-            nv.zmenyZaporne?'záporné '+esc(fmtNum(toNum(nv.zmenyZaporne))):'',
-            nv.skupina?'sk. <b>'+esc(nv.skupina)+'</b>':'',
-            nv.smluvniCastka?'smluvní cena (příl. 10) <b>'+esc(fmtNum(toNum(nv.smluvniCastka)))+'</b>':''].filter(Boolean).join(' · ')+'</div>':'')
+        +(navrhPenize(nv)?'<div><span class="k">Peníze:</span> '+esc(navrhPenize(nv))+'</div>':'')
         +(nv.cekaNa!=null?'<div><span class="k">⏳ Čeká na:</span> '+(String(nv.cekaNa).trim()?'<span class="zwaiton">'+esc(nv.cekaNa)+'</span>':'<i style="color:var(--muted)">(vyčistit — už se nečeká)</i>')+'</div>':'')
         +(nv.popis?'<div><span class="k">Popis:</span> '+esc(nv.popis)+'</div>':'')
-        +((nv.kontakty&&nv.kontakty.length)?'<div><span class="k">Kontakty:</span> '+nv.kontakty.map(function(k){return '<b>'+esc((k.role==='TDS'||k.role==='TDI')?'TDS':k.role)+'</b> '+esc(k.jmeno||'')+(k.mail?' &lt;'+esc(k.mail)+'&gt;':'');}).join(' · ')+' <span style="color:var(--muted)">(doplní se do detailu stavby, jen prázdná pole)</span></div>':'')
         +(i.surovyVytah?'<div style="color:var(--muted);font-size:11.5px;margin-top:6px">'+esc(i.surovyVytah)+'</div>':'')
       +'</div>'
       +(noStavba?'<div class="newst">'
-        +'<div class="note">⚠️ <b>Stavba nerozpoznána.</b> Dopiš <b>oficiální název stavby</b> (přesně jak zní v SoD, ne přezdívku) — podle něj se stavba <b>založí</b> a tento návrh se k ní rovnou přiřadí. <i>Pozn. pro doplňujícího: vždy piš oficiální název stavby, ať se maily příště párují samy.</i></div>'
+        +'<div class="note">⚠️ <b>Stavba nerozpoznána.</b> Dopiš <b>oficiální název stavby</b> (přesně jak zní v SoD) — stavba se <b>založí</b> a návrh se k ní přiřadí.</div>'
         +'<div class="nsrow"><input class="ns-input" data-nsid="'+o.id+'" placeholder="Oficiální název stavby, např. II/101 Dolní Břežany - Zbraslav">'
-        +'<button class="btn ns-add" data-inew="'+o.id+'">➕ Založit stavbu a potvrdit</button></div>'
+        +'<button class="btn ns-add" data-inew="'+o.id+'">➕ Založit stavbu a zapsat</button></div>'
       +'</div>':'')
-      +'<div class="iacts"><button class="btn ok" data-iok="'+o.id+'">✓ Potvrdit</button>'
-        +'<button class="btn" data-ied="'+o.id+'">✏️ Upravit a potvrdit</button>'
+      +'<div class="iacts"><button class="btn ok" data-iok="'+o.id+'">✓ Zapsat</button>'
+        +'<button class="btn" data-ied="'+o.id+'">✏️ Upravit a zapsat</button>'
         +'<button class="btn no" data-ino="'+o.id+'">✗ Zahodit</button></div>'
-    +'</div>';
-  });
-  html+='</div>';
-  $('inbox').innerHTML=html;
-}
+    +'</div>';}
 function applyNavrh(nv){
   // vrací {sid,zid} cíle; zapíše do DATA.zbv + Firebase
   var sid=nv.stavbaId;if(!sid||sid==='?')return null;
@@ -1844,9 +1917,8 @@ function applyNavrh(nv){
 }
 function inboxConfirm(id){
   var i=DATA.inbox[id];if(!i)return;
-  var res=applyNavrh(i.navrh||{});
+  var res=applyLogged(id,'aplikovano');
   if(!res){alert('Návrh nemá rozpoznanou stavbu — uprav ho přes ✏️.');return;}
-  i.stav='aplikovano';if(db)db.ref('/inbox/'+id+'/stav').set('aplikovano');
   if(!db){renderInbox();updateInboxBadge();renderTabulka();}
 }
 function inboxDiscard(id){
@@ -1874,9 +1946,8 @@ function inboxCreateStavbaConfirm(id,nazev){
   if(!sid){alert('Dopiš oficiální název stavby.');return;}
   var nv=i.navrh||{};nv.stavbaId=sid;i.navrh=nv;
   if(db)db.ref('/inbox/'+id+'/navrh/stavbaId').set(sid);
-  var res=applyNavrh(nv);
+  var res=applyLogged(id,'aplikovano');
   if(!res){alert('Nepodařilo se přiřadit návrh k nové stavbě.');return;}
-  i.stav='aplikovano';if(db)db.ref('/inbox/'+id+'/stav').set('aplikovano');
   if(!db){renderInbox();updateInboxBadge();renderTabulka();}
 }
 
@@ -2027,11 +2098,56 @@ function openEditNavrh(id){
       popis:nv.popis,kontakty:nv.kontakty||null,skupina:nv.skupina,smluvniCastka:nv.smluvniCastka,skupiny:nv.skupiny};
     var _ck=($('n-cekaNa').value||'').trim();if(_ck||nv.cekaNa!=null)nv2.cekaNa=_ck;   // prázdné jen když návrh „čeká na" nesl → vyčistí
     if(!nv2.stavbaId){alert('Vyber stavbu.');return;}
-    var res=applyNavrh(nv2);if(!res)return;
-    DATA.inbox[id].stav='aplikovano';if(db)db.ref('/inbox/'+id+'/stav').set('aplikovano');
+    DATA.inbox[id].navrh=nv2;if(db)db.ref('/inbox/'+id+'/navrh').set(JSON.parse(JSON.stringify(nv2)));
+    var res=applyLogged(id,'aplikovano');if(!res)return;
     closeModal();if(!db){renderInbox();updateInboxBadge();renderTabulka();}
   };
 }
+// ═══ RUČNÍ ZÁPIS UDÁLOSTI ═══ (co nepřišlo mailem: vyjádření TDS, podpis, urgence, na co čekáme…)
+var UD_TYPY=[
+ {g:'📥 Přišlo od nich',it:[['pripominkyZBV','Připomínky TDS / TDI / cenaře','in'],['pripominkyADTDS','Připomínky AD','in'],['stanoviskoAD','Stanovisko / vyjádření AD','in'],
+   ['stanoviskoTDI','Stanovisko TDI','in'],['schvalenoCM','Odsouhlasení CM','in'],['pokyn','Pokyn od investora','in'],['pripominkyOzn','Připomínky k návrhu oznámení','in'],
+   ['podpisCM','Podpis CM','in'],['podpisTDI','Podpis TDI','in'],['podpisAD','Podpis AD','in'],['podpisObjednatele','Podpis objednatele','in'],['cistopisOdIN','Čistopis od investora','in']]},
+ {g:'📤 Poslali jsme',it:[['navrhOzn','Návrh oznámení (koncept mailem)','out'],['oznameni','Oznámení oficiálně (DS)','out'],['konceptZBV','Koncept ZBV na TDS','out'],
+   ['vyporadaniPripominek','Vypořádání připomínek / nová verze','out'],['predlozenoPodpis','Předloženo k podpisu','out'],['podpisZhotovitel','Podepsáno za MS','out']]},
+ {g:'⏳ Čekání',it:[['#urg','Urgence (připomínáme se)','urg'],['#ceka','Čekáme na…','ceka'],['#nececka','Už se na nic nečeká','nececka']]}];
+var UD_URG=[['pripominkyZBV','připomínky TDS'],['pripominkyADTDS','připomínky AD'],['stanoviskoAD','stanovisko AD'],['stanoviskoTDI','stanovisko TDI'],['schvalenoCM','odsouhlasení CM'],['pokyn','pokyn investora'],['podpisObjednatele','podpis(y)']];
+var UD={};
+function mojeJmeno(){var e=whoNow();if(!e)return '';var p=e.split('@')[0].split(/[._]/);var x=p[p.length-1]||'';return x.charAt(0).toUpperCase()+x.slice(1);}
+function openUdalost(sid,zid){var z=(DATA.zbv[sid]||{})[zid];if(!z)return;UD={sid:sid,zid:zid,typ:null};
+  var h='<div class="mbox"><h3>＋ Zapsat událost — '+esc(zbvLabel(z))+' '+esc(z.nazev||'')+'</h3>'
+    +'<div style="font-size:12px;color:var(--muted);margin:-4px 0 10px">Co se stalo? (zapíše se do historie ZBV, posune milník a jde kdykoliv vrátit v 📥 Změnách)</div>';
+  UD_TYPY.forEach(function(g){h+='<div class="ud-g">'+g.g+'</div><div class="ud-chips">'+g.it.map(function(t){return '<button type="button" class="fchip" data-udt="'+t[0]+'">'+esc(t[1])+'</button>';}).join('')+'</div>';});
+  h+='<div id="ud-form" class="hidden"></div><div class="mbtns"><button class="btn" id="m-cancel">Zrušit</button><button class="btn save" id="ud-save" disabled>Zapsat</button></div></div>';
+  $('modal').innerHTML=h;$('modal').classList.remove('hidden');$('m-cancel').onclick=closeModal;
+  $('modal').querySelectorAll('[data-udt]').forEach(function(b){b.onclick=function(){udVyber(b.getAttribute('data-udt'));};});
+  $('ud-save').onclick=udUlozit;}
+function udTyp(id){var r=null;UD_TYPY.forEach(function(g){g.it.forEach(function(t){if(t[0]===id)r={id:t[0],l:t[1],smer:t[2]};});});return r;}
+function udVyber(id){var t=udTyp(id);UD.typ=t;var z=DATA.zbv[UD.sid][UD.zid],st=DATA.stavby[UD.sid]||{},lide=st.lide||{},ja=mojeJmeno();
+  $('modal').querySelectorAll('[data-udt]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-udt')===id);});
+  var dnes=new Date().toISOString().slice(0,10),f='';
+  var role=/AD/.test(t.l)?lide.AD:(/TDI|TDS/.test(t.l)?lide.TDI:(/CM/.test(t.l)?lide.CM:(/investor|objednatel/i.test(t.l)?lide.objednatel:'')));
+  if(t.smer==='ceka')f+='<label>Na co / na koho čekáme</label><input id="ud-ceka" placeholder="např. stanovisko AD, aby ŘSD vydal pokyn / podklad od geodeta" value="'+esc(String(z.cekaNa||'').split('\n').pop())+'">';
+  else if(t.smer==='nececka')f+='<div style="font-size:13px;margin:8px 0">Vyčistí pole „⏳ čeká na" (teď: <b>'+esc(z.cekaNa||'— prázdné —')+'</b>). Appka pak „na čem to visí" odvodí sama.</div>';
+  else{
+    if(t.smer==='urg')f+='<label>Na co urgujeme</label><select id="ud-urg">'+UD_URG.map(function(u){return '<option value="'+u[0]+'">'+esc(u[1])+'</option>';}).join('')+'</select>';
+    f+='<div class="mgrid3"><div><label>Datum</label><input type="date" id="ud-dat" value="'+dnes+'"></div>'
+      +'<div><label>Od koho</label><input id="ud-od" value="'+esc(t.smer==='in'?(role||''):ja)+'" placeholder="'+(t.smer==='in'?'např. Hrdina (AD)':'např. Svoboda')+'"></div>'
+      +'<div><label>Komu</label><input id="ud-komu" value="'+esc(t.smer==='in'?ja:(t.smer==='urg'?'':(role||'')))+'" placeholder="'+(t.smer==='in'?'např. Svoboda':'např. Kaprel (TDI)')+'"></div></div>'
+      +'<label>Poznámka (nepovinné)</label><input id="ud-pozn" placeholder="např. souhlasí bez připomínek / 3 připomínky k rozpočtu">';
+    if(t.smer==='in'&&z.cekaNa)f+='<label class="m-zrus"><input type="checkbox" id="ud-clr" checked> vyčistit „⏳ čeká na: '+esc(String(z.cekaNa).split('\n').pop())+'" (už to přišlo)</label>';}
+  $('ud-form').innerHTML=f;$('ud-form').classList.remove('hidden');$('ud-save').disabled=false;
+  var fi=$('ud-form').querySelector('input:not([type=date]),select');if(fi&&!fi.value)fi.focus();}
+function udUlozit(){var t=UD.typ;if(!t)return;var nv={stavbaId:UD.sid,zbvId:UD.zid};
+  function v(id){var el=$(id);return el?el.value.trim():'';}
+  if(t.smer==='ceka'){var c=v('ud-ceka');if(!c){alert('Napiš, na co se čeká.');return;}nv.cekaNa=c;}
+  else if(t.smer==='nececka'){nv.cekaNa='';}
+  else{var d=v('ud-dat'),dm=d.match(/(\d{4})-(\d{2})-(\d{2})/),ds=dm?(+dm[3])+'.'+(+dm[2])+'.'+dm[1]:dnesStr();
+    var kdo=[v('ud-od'),v('ud-komu')].filter(Boolean).join(' > '),pz=v('ud-pozn');
+    if(t.smer==='urg'){var u=v('ud-urg'),ul=(UD_URG.filter(function(x){return x[0]===u;})[0]||['',''])[1];
+      nv.krok=u;nv.hodnota=(ds+' '+kdo).trim()+' (URGENCE — čekáme na '+ul+(pz?'; '+pz:'')+')';}
+    else{nv.krok=t.id;nv.hodnota=(ds+' '+kdo).trim()+(pz?' ('+pz+')':'');var cl=$('ud-clr');if(cl&&cl.checked)nv.cekaNa='';}}
+  zapisRucne(nv,'Ruční zápis: '+t.l);closeModal();renderTabulka();}
 function closeModal(){$('modal').classList.add('hidden');$('modal').innerHTML='';MCTX=null;}
 
 // ╔══════════════════════ EXPORT CSV ══════════════════════╗
@@ -2124,6 +2240,7 @@ $('list').addEventListener('click',function(e){
   var tg=e.target.closest('[data-toggle]');if(tg){var pt=tg.getAttribute('data-toggle').split('|');var kk=zbvKey(pt[0],pt[1]);EXPANDED[kk]=!EXPANDED[kk];renderTabulka();return;}
   var es=e.target.closest('[data-eds]');if(es){openEditStavba(es.getAttribute('data-eds'));return;}
   var ar=e.target.closest('[data-arch]');if(ar){archiveStavba(ar.getAttribute('data-arch'));return;}
+  var ud=e.target.closest('[data-ud]');if(ud){var pu=ud.getAttribute('data-ud').split('|');openUdalost(pu[0],pu[1]);return;}
   var ed=e.target.closest('[data-ed]');if(ed){var p=ed.getAttribute('data-ed').split('|');openEditZbv(p[0],p[1]);return;}
   var ad=e.target.closest('[data-add]');if(ad){openNewZbv(ad.getAttribute('data-add'));return;}
   var dl=e.target.closest('[data-del]');if(dl){var p2=dl.getAttribute('data-del').split('|');delZbv(p2[0],p2[1]);return;}
@@ -2150,6 +2267,12 @@ $('list').addEventListener('focusout',function(e){
   else{delete DATA.poznamky[key];if(db)db.ref('/poznamky/'+key).remove();}
 });
 $('inbox').addEventListener('change',function(e){if(e.target.id==='ibx-auto')setAutoApply(e.target.checked);});
+$('inbox').addEventListener('click',function(e){
+  var u=e.target.closest('[data-iundo]');if(u){inboxUndo(u.getAttribute('data-iundo'));return;}
+  var f=e.target.closest('[data-ibxf]');if(f){IBX_F=f.getAttribute('data-ibxf');renderInbox();return;}
+  var oe=e.target.closest('[data-ed]');if(oe){var q=oe.getAttribute('data-ed').split('|');openEditZbv(q[0],q[1]);return;}
+  if(e.target.closest('a,button'))return;
+  var g=e.target.closest('[data-goto]');if(g){gotoZbv(g.getAttribute('data-goto'));return;}});
 $('inbox').addEventListener('click',function(e){
   var ar=e.target.closest('.ibx-autorow[data-side]');if(ar){var sid=ar.getAttribute('data-side');if(sid&&DATA.stavby[sid]){FILTER.stavba=sid;FILTER.q='';$('search').value='';setView('tabulka');[].forEach.call($('view').querySelectorAll('button'),function(x){x.classList.toggle('on',x.getAttribute('data-v')==='tabulka');});}return;}
   var nw=e.target.closest('[data-inew]');if(nw){var nid=nw.getAttribute('data-inew');var inp=$('inbox').querySelector('.ns-input[data-nsid="'+nid+'"]');var nm=inp?inp.value.trim():'';if(!nm){alert('Dopiš oficiální název stavby.');if(inp)inp.focus();return;}inboxCreateStavbaConfirm(nid,nm);return;}
@@ -2296,7 +2419,7 @@ if(DEMO_MODE){
 }
 // ── HLÍDÁNÍ NOVÉ VERZE: stará verze z cache prohlížeče může při potvrzení zahodit nová pole (stalo se se smluvní cenou).
 // Při každém nasazení ZVEDNI APP_VER. Appka si porovná svou verzi s tou na webu a nabídne obnovení.
-var APP_VER='2026-10-19a';
+var APP_VER='2026-12-17a';
 function checkNewVersion(){
   if(!/^https?:$/.test(location.protocol)||/localhost|127\.0\.0\.1/.test(location.host))return;
   fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){
